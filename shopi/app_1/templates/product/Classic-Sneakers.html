@@ -1,0 +1,73 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'product-detail.css' %}?v=2">
+{% endblock %}
+{% block title %}Classic Sneakers — Shopi{% endblock %}
+{% block content %}
+
+<main class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-media">
+            <img src="/media/Classic_Sneakers.jpeg" alt="Classic Sneakers" class="product-main-image">
+            <div class="product-thumbs">
+                <img src="/media/Classic_Sneakers.jpeg" alt="Classic Sneakers">
+                <img src="/media/Classic_Sneakers.jpeg" alt="Classic Sneakers side view">
+                <img src="/media/Classic_Sneakers.jpeg" alt="Classic Sneakers detail"> 
+                <img src="/media/Classic_Sneakers.jpeg" alt="Classic Sneakers detail">
+            </div>
+        </div>
+
+        <div class="product-summary">
+            <h1 class="product-title">Classic Sneakers</h1>
+            <div class="product-meta">
+                <span class="rating">★★★★☆</span>
+                <span class="sep">•</span>
+                <span class="reviews">98 reviews</span>
+            </div>
+
+            <p class="product-price">$59.99</p>
+
+            <p class="lead">Street-ready comfort with a refined silhouette, soft cushioning, and everyday versatility for casual wear.</p>
+
+            <ul class="feature-list">
+                <li>Premium canvas and leather upper</li>
+                <li>Comfort foam insole for all-day wear</li>
+                <li>Lightweight flexible sole</li>
+                <li>Breathable lining and padded collar</li>
+                <li>Classic everyday style for travel and city wear</li>
+            </ul>
+
+            <div class="buy-actions">
+                <a href="/home/cart/" class="product-button">Add to Cart</a>
+                <a href="#" class="outline-button"><u>Buy Now</u></a>
+            </div>
+
+            <section class="specs">
+                <h3>Specifications</h3>
+                <table>
+                    <tr><th>Material</th><td>Canvas + leather</td></tr>
+                    <tr><th>Size</th><td>US 6–11</td></tr>
+                    <tr><th>Closure</th><td>Lace-up</td></tr>
+                    <tr><th>Weight</th><td>310 g</td></tr>
+                    <tr><th>Color</th><td>Off-white / gold trim</td></tr>
+                    <tr><th>Use</th><td>Daily wear</td></tr>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <section class="product-description">
+        <h2>Product Overview</h2>
+        <p>These Classic Sneakers blend timeless design with modern comfort. Built for movement and polished enough for everyday outfits, they bring an elevated streetwear look without sacrificing convenience.</p>
+
+        <h3>What’s in the box</h3>
+        <ul>
+            <li>Classic Sneakers</li>
+            <li>Dust bag</li>
+            <li>Care instructions</li>
+        </ul>
+    </section>
+</main>
+
+{% endblock %}

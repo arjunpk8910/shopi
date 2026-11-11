@@ -1,0 +1,107 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'product-detail.css' %}?v=2">
+{% endblock %}
+{% block title %}Wireless Headphones — Shopi{% endblock %}
+{% block content %}
+
+<main class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-media">
+            <img src="/media/marshall_headphones_main.jpeg" alt="Wireless Headphones" class="product-main-image">
+            <div class="product-thumbs">
+                <img src="/media/marshall_headphones_main.jpeg" alt="marshall_headphones">
+                <img src="/media/marshall_headphones_1.jpeg" alt="marshall_headphones">
+                <img src="/media/marshall_headphones_2.jepg" alt="marshall_headphones">
+                <img src="/media/marshall_headphones_main.jpeg" alt="marshall_headphones">
+            </div>
+        </div>
+
+        <div class="product-summary">
+            <div class="category-row">
+                <span class="premium-badge">Premium</span>
+            </div>
+            <h1 class="product-title">Wireless Headphones</h1>
+            <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <span class="sep">•</span>
+                <span class="reviews">124 reviews</span>
+            </div>
+
+            <p class="product-price">$89.99</p>
+
+            <p class="lead">Studio-quality sound, active noise cancellation, and up to 40 hours of battery life —
+                engineered for comfort and clarity.</p>
+
+            <ul class="feature-list">
+                <li>Active Noise Cancellation (ANC)</li>
+                <li>Bluetooth 5.3 with multipoint pairing</li>
+                <li>40-hour battery life with fast-charge</li>
+                <li>Lightweight ergonomic design</li>
+                <li>Built-in microphone with voice assistant support</li>
+            </ul>
+
+            <div class="buy-actions">
+                <a href="/home/cart/" class="product-button">Add to Cart</a>
+                <a href="#" class="outline-button"><u>Buy Now</u></a>
+            </div>
+
+            <section class="specs">
+                <h3>Specifications</h3>
+                <table>
+                    <tr>
+                        <th>Driver</th>
+                        <td>40 mm dynamic</td>
+                    </tr>
+                    <tr>
+                        <th>Frequency Response</th>
+                        <td>20 Hz – 20 kHz</td>
+                    </tr>
+                    <tr>
+                        <th>Connectivity</th>
+                        <td>Bluetooth 5.3, 3.5mm AUX</td>
+                    </tr>
+                    <tr>
+                        <th>Battery</th>
+                        <td>40 hours (ANC off), 30 hours (ANC on)</td>
+                    </tr>
+                    <tr>
+                        <th>Charge Time</th>
+                        <td>10 min fast-charge = 5 hours playback</td>
+                    </tr>
+                    <tr>
+                        <th>Weight</th>
+                        <td>235 g</td>
+                    </tr>
+                </table>
+            </section>
+
+        </div>
+    </div>
+
+    <section class="product-description">
+        <h2>Product Overview</h2>
+        <p>Designed for long listening sessions, these Wireless Headphones combine premium materials with tuned audio
+            performance. The adaptive ANC learns your environment to reduce unwanted noise, while the translucent-foam
+            earcups keep you comfortable for hours.</p>
+
+        <h3>What’s in the box</h3>
+        <ul>
+            <li>Wireless Headphones</li>
+            <li>USB-C charging cable</li>
+            <li>3.5mm audio cable</li>
+            <li>Carry case</li>
+            <li>User manual</li>
+        </ul>
+
+        <h3>Professional Website Showcase</h3>
+        <p>This product page is optimized for conversion and information clarity:
+            it features a hero product image, short benefits-first copy, scannable specs table, clear CTAs, and visual
+            thumbnails. The layout is responsive and accessible (semantic headings, table for specs, descriptive alt
+            text).</p>
+    </section>
+
+</main>
+
+{% endblock %}

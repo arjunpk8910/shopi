@@ -1,0 +1,62 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block title %}Cart{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'cart-style.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+<section class="cart-page">
+    <div class="cart-header">
+        <h1>Shopping Bag</h1>
+        <span>{{ cart_items|length }} items</span>
+    </div>
+
+    <div class="cart-layout">
+        <div class="cart-items">
+            {% for item in Bag_items %}
+            <article class="cart-item" data-name="{{ item.name }}" data-price="{{ item.price }}"
+                data-color="{{ item.color }}" data-image="{{ item.image }}" data-qty="{{ item.qty }}">
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+                <div class="item-info">
+                    <h3>{{ item.name }}</h3>
+                    <div class="item-meta">Color: {{ item.color }}</div>
+                    <div class="quantity-row">
+                        <div class="qty-box">
+                            <button type="button">−</button>
+                            <span>{{ item.qty }}</span>
+                            <button type="button">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-btn" type="button">Remove</button>
+                </div>
+                <div class="item-price">${{ item.price }}</div>
+            </article>
+            {% empty %}
+            <p>Your cart is empty.</p>
+            {% endfor %}
+        </div>
+
+        <aside class="summary-box">
+            <h2>Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>${{ subtotal|floatformat:2 }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>${{ shipping|floatformat:2 }}</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>${{ total|floatformat:2 }}</span>
+            </div>
+            <button class="checkout-btn" type="button">Proceed to Checkout</button>
+            <a href="{% url 'home' %}" class="continue-btn">Continue Shopping</a>
+        </aside>
+    </div>
+</section>
+
+<!-- <script src="{% static 'cart_script.js' %}"></script> -->
+{% endblock %}

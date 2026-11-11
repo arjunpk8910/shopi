@@ -1,0 +1,77 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'product-detail.css' %}?v=2">
+{% endblock %}
+{% block title %}Gaming Keyboard — Shopi{% endblock %}
+{% block content %}
+
+<main class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-media">
+            <img src="/media/gaming-keyboard.jpeg" alt="Gaming Keyboard" class="product-main-image">
+            <div class="product-thumbs">
+                <img src="/media/gaming-keyboard.jpeg" alt="gaming_keyboard_main">
+                <img src="/media/gaming-keyboard.jpeg" alt="gaming_keyboard_main">
+                <img src="/media/gaming-keyboard.jpeg" alt="gaming_keyboard_main">
+                <img src="/media/gaming-keyboard.jpeg" alt="gaming_keyboard_main">
+            </div>
+        </div>
+
+        <div class="product-summary">
+            <h1 class="product-title">Gaming Keyboard</h1>
+            <div class="product-meta">
+                <span class="rating">★★★★☆</span>
+                <span class="sep">•</span>
+                <span class="reviews">58 reviews</span>
+            </div>
+
+            <p class="product-price">$49.99</p>
+
+            <p class="lead">Mechanical switches, per-key RGB, and low-latency performance tailored for competitive gaming.</p>
+
+            <ul class="feature-list">
+                <li>Hot-swappable mechanical switches</li>
+                <li>Per-key RGB lighting with profiles</li>
+                <li>Programmable macros and onboard memory</li>
+                <li>USB-C wired connection with braided cable</li>
+                <li>Detachable wrist rest</li>
+            </ul>
+
+            <div class="buy-actions">
+                <a href="/home/cart/" class="product-button">Add to Cart</a>
+                <a href="#" class="outline-button"><u>Buy Now</u></a>
+            </div>
+
+            <section class="specs">
+                <h3>Specifications</h3>
+                <table>
+                    <tr><th>Switch Type</th><td>Mechanical (Hot-swappable)</td></tr>
+                    <tr><th>Connection</th><td>USB-C wired</td></tr>
+                    <tr><th>Polling Rate</th><td>1000 Hz</td></tr>
+                    <tr><th>Lighting</th><td>Per-key RGB</td></tr>
+                    <tr><th>Anti-Ghosting</th><td>N-key rollover</td></tr>
+                    <tr><th>Dimensions</th><td>440 x 135 x 40 mm</td></tr>
+                </table>
+            </section>
+
+        </div>
+    </div>
+
+    <section class="product-description">
+        <h2>Product Overview</h2>
+        <p>Built for gamers who demand precision and customization. The keyboard features hot-swappable switches so you can tailor the feel, full RGB lighting for visual flair, and onboard profiles to store macros and layouts.</p>
+
+        <h3>What’s in the box</h3>
+        <ul>
+            <li>Gaming Keyboard</li>
+            <li>Detachable wrist rest</li>
+            <li>USB-C braided cable</li>
+            <li>Keycap puller and extra keycaps</li>
+            <li>User manual</li>
+        </ul>
+    </section>
+
+</main>
+
+{% endblock %}

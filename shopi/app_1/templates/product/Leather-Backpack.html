@@ -1,0 +1,97 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'product-detail.css' %}?v=2">
+{% endblock %}
+{% block title %}Leather Backpack — Shopi{% endblock %}
+{% block content %}
+
+<main class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-media">
+            <img src="/media/Leather_Backpack.jpeg" alt="Leather Backpack" class="product-main-image">
+            <div class="product-thumbs">
+                <img src="/media/Leather_Backpack.jpeg" alt="Leather Backpack front">
+                <img src="/media/Leather_Backpack.jpeg" alt="Leather Backpack side">
+                <img src="/media/Leather_Backpack.jpeg" alt="Leather Backpack interior">
+                <img src="/media/Leather_Backpack.jpeg" alt="Leather Backpack interior">
+            </div>
+        </div>
+
+        <div class="product-summary">
+            <div class="category-row">
+                <span class="premium-badge">Premium</span>
+            </div>
+            <h1 class="product-title">Leather Backpack</h1>
+            <div class="product-meta">
+                <span class="rating">★★★★★</span>
+                <span class="sep">•</span>
+                <span class="reviews">152 reviews</span>
+            </div>
+
+            <p class="product-price">$74.99</p>
+
+            <p class="lead">A refined everyday carry for work, travel, and commuting — crafted with durable leather and
+                smart organization.</p>
+
+            <ul class="feature-list">
+                <li>Full-grain Italian leather exterior</li>
+                <li>Large main compartment with padded laptop sleeve</li>
+                <li>Water-resistant finish and reinforced base</li>
+                <li>Multiple interior pockets for essentials</li>
+                <li>Comfortable padded shoulder straps</li>
+            </ul>
+
+            <div class="buy-actions">
+                <a href="/home/cart/" class="product-button">Add to Cart</a>
+                <a href="#" class="outline-button"><u>Buy Now</u></a>
+            </div>
+
+            <section class="specs">
+                <h3>Specifications</h3>
+                <table>
+                    <tr>
+                        <th>Material</th>
+                        <td>Premium leather</td>
+                    </tr>
+                    <tr>
+                        <th>Capacity</th>
+                        <td>22 L</td>
+                    </tr>
+                    <tr>
+                        <th>Dimensions</th>
+                        <td>18 x 12 x 5 in</td>
+                    </tr>
+                    <tr>
+                        <th>Color</th>
+                        <td>Classic brown</td>
+                    </tr>
+                    <tr>
+                        <th>Closure</th>
+                        <td>Zipper + magnetic flap</td>
+                    </tr>
+                    <tr>
+                        <th>Use</th>
+                        <td>Travel / office / daily carry</td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <section class="product-description">
+        <h2>Product Overview</h2>
+        <p>This Leather Backpack balances timeless form with everyday practicality. With a sturdy silhouette and
+            thoughtfully designed storage, it keeps your essentials organized while maintaining a premium, polished
+            look.</p>
+
+        <h3>What’s in the box</h3>
+        <ul>
+            <li>Leather Backpack</li>
+            <li>Dust cloth</li>
+            <li>Care guide</li>
+        </ul>
+    </section>
+</main>
+
+{% endblock %}

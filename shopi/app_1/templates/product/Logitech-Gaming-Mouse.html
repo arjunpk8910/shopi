@@ -1,0 +1,100 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'product-detail.css' %}?v=2">
+{% endblock %}
+{% block title %}Gaming Mouse — Shopi{% endblock %}
+{% block content %}
+
+<main class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-media">
+            <img src="/media/Logitech-MX-Master-4.jpeg" alt="Gaming Mouse" class="product-main-image">
+            <div class="product-thumbs">
+                <img src="/media/Logitech-MX-Master-4.jpeg" alt="Mouse front">
+                <img src="/media/Logitech-MX-Master-4.jpeg" alt="Mouse side">
+                <img src="/media/Logitech-MX-Master-4.jpeg" alt="Mouse detail">
+                <img src="/media/Logitech-MX-Master-4.jpeg" alt="Mouse detail">
+            </div>
+        </div>
+
+        <div class="product-summary">
+            <div class="category-row">
+                <span class="premium-badge">Premium</span>
+            </div>
+            <h1 class="product-title">Logitech-MX-Master-4 Gaming Mouse</h1>
+            <div class="product-meta">
+                <span class="rating">★★★★☆</span>
+                <span class="sep">•</span>
+                <span class="reviews">213 reviews</span>
+            </div>
+
+            <p class="product-price">$119.99</p>
+
+            <p class="lead"><b>Logitech MX Master 4, Ergonomic Wireless Mouse with Advanced Performance Haptic Feedback,
+                    Ultra-Fast Scrolling, USB-C Charging, Bluetooth, Windows, MacOS. Graphite Precision tracking,
+                    ultra-fast response,
+                    and customizable controls built for competitive gaming sessions.</b></p>
+
+            <ul class="feature-list">
+                <li>Ultra-precise optical sensor up to 25,600 DPI</li>
+                <li>Programmable RGB lighting and macro buttons</li>
+                <li>Low-latency wireless or wired connectivity</li>
+                <li>Ergonomic comfort for long play sessions</li>
+                <li>Durable switches rated for thousands of clicks</li>
+            </ul>
+
+            <div class="buy-actions">
+                <a href="/home/cart/" class="product-button">Add to Cart</a>
+                <a href="#" class="outline-button"><u>Buy Now</u></a>
+            </div>
+
+            <section class="specs">
+                <h3>Specifications</h3>
+                <table>
+                    <tr>
+                        <th>Sensor</th>
+                        <td>Optical 25,600 DPI</td>
+                    </tr>
+                    <tr>
+                        <th>Buttons</th>
+                        <td>8 programmable</td>
+                    </tr>
+                    <tr>
+                        <th>Connection</th>
+                        <td>USB-C / wireless</td>
+                    </tr>
+                    <tr>
+                        <th>Battery</th>
+                        <td>Up to 80 hours</td>
+                    </tr>
+                    <tr>
+                        <th>Color</th>
+                        <td>Black / gold accent</td>
+                    </tr>
+                    <tr>
+                        <th>Compatibility</th>
+                        <td>Windows, macOS, Linux..</td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <section class="product-description">
+        <h2>Product Overview</h2>
+        <p>Built for accuracy and comfort, the Gaming Mouse gives players quick reactions and deep control. From fast
+            flick shots to elongated sessions, it delivers an ergonomic feel and premium performance that keeps up with
+            serious gameplay.</p>
+
+        <h3>What’s in the box</h3>
+        <ul>
+            <li>Gaming Mouse</li>
+            <li>USB-C cable</li>
+            <li>Receiver / dongle</li>
+            <li>Quick start guide</li>
+        </ul>
+    </section>
+</main>
+
+{% endblock %}
