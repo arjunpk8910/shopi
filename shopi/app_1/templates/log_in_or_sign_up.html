@@ -464,7 +464,26 @@
 
 <body>
 
-    <div class="card">
+    <div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; align-items: flex-start;">
+        <a href="{% url 'home' %}" style="display:inline-flex; align-items:center; gap:6px; color:var(--color-muted); text-decoration:none; font-size:13px; margin-bottom:12px; font-weight: 500;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Store
+        </a>
+
+        {% if messages %}
+        <div style="width: 100%; margin-bottom: 14px;">
+            {% for message in messages %}
+            <div style="padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 10px;
+                {% if message.tags == 'error' %} background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5;
+                {% elif message.tags == 'success' %} background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #6ee7b7;
+                {% else %} background: rgba(37, 99, 235, 0.15); border: 1px solid #2563eb; color: #93c5fd; {% endif %}">
+                <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'success' %}fa-circle-check{% else %}fa-circle-info{% endif %}"></i>
+                <span>{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="card">
         <!-- Navigation -->
         <ul class="card-nav">
             <li>
@@ -526,6 +545,7 @@
                 <!-- Sign In Form -->
                 <form id="signin" class="active" method="POST">
                     {% csrf_token %}
+                    <input type="hidden" name="form_type" value="signin">
                     <p class="form-switch-prompt">New to Shopi? <a onclick="selectView('signup')">Create Account.</a>
                     </p>
 
@@ -549,6 +569,7 @@
                 <!-- Sign Up Form -->
                 <form id="signup" method="POST">
                     {% csrf_token %}
+                    <input type="hidden" name="form_type" value="signup">
                     <p class="form-switch-prompt">Already have an account? <a onclick="selectView('signin')">Sign
                             In.</a></p>
 
@@ -571,6 +592,7 @@
                 </form>
             </div>
         </div>
+    </div>
     </div>
 
     <!-- Interactivity Controller -->
@@ -599,6 +621,13 @@
                 card.style.setProperty("--active", "66.66%");
             }
         }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const activeTab = "{{ active_tab|default:'signin' }}";
+            if (activeTab === "signup") {
+                selectView("signup");
+            }
+        });
 
         // Maintain alignment during screen resizing
         let resizeTimer;

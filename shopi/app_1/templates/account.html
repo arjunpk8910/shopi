@@ -2,130 +2,69 @@
 {% load static %}
 </header>
 {% block content %}
-<style>
-  /* Reset & Base Variables */
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
 
+<style>
+  /* =========================================================
+     SHOPI DARK OBSIDIAN & AMBER THEME (MATCHES HOME PAGE)
+     ========================================================= */
   :root {
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-    --indigo-50: #eef2ff;
-    --indigo-100: #e0e7ff;
-    --indigo-200: #c7d2fe;
-    --indigo-500: #6366f1;
-    --indigo-600: #4f46e5;
-    --indigo-700: #4338ca;
-    --indigo-950: #1e1b4b;
-    --slate-50: #f8fafc;
-    --slate-100: #f1f5f9;
-    --slate-200: #e2e8f0;
-    --slate-300: #cbd5e1;
-    --slate-400: #94a3b8;
-    --slate-500: #64748b;
-    --slate-600: #475569;
-    --slate-700: #334155;
-    --slate-800: #1e293b;
-    --slate-900: #0f172a;
-    --rose-50: #fff1f2;
-    --rose-500: #f43f5e;
-    --rose-600: #e11d48;
-    --amber-50: #fffbeb;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Core Surfaces & Backgrounds */
+    --bg-obsidian: #0d1015;
+    --bg-card: #161b22;
+    --bg-elevated: #1e242d;
+    --border-hairline: #28303d;
+    --border-hover: #3b4659;
+
+    /* Brand Accents (Amber/Gold & High-Contrast Action) */
     --amber-400: #fbbf24;
+    --amber-500: #f59e0b;
     --amber-600: #d97706;
-    --emerald-50: #ecfdf5;
+    --amber-50: rgba(245, 158, 11, 0.12);
+
+    /* Remapped Variables so existing inline HTML looks native dark */
+    --indigo-50: rgba(245, 158, 11, 0.12);
+    --indigo-100: #262e3b;
+    --indigo-200: #fcd34d;
+    --indigo-500: #f59e0b;
+    --indigo-600: #f59e0b;
+    --indigo-700: #fbbf24;
+    --indigo-950: #161b22;
+
+    --slate-50: #0d1015;
+    --slate-100: #1e242d;
+    --slate-200: #28303d;
+    --slate-300: #cbd5e1;
+    --slate-400: #6e7787;
+    --slate-500: #8b949e;
+    --slate-600: #9ca3af;
+    --slate-700: #d1d5db;
+    --slate-800: #f3f4f6;
+    --slate-900: #ffffff;
+
+    --emerald-50: rgba(16, 185, 129, 0.12);
     --emerald-400: #34d399;
     --emerald-500: #10b981;
-    --emerald-600: #059669;
+    --emerald-600: #34d399;
+
+    --rose-50: rgba(244, 63, 94, 0.12);
+    --rose-500: #f43f5e;
+    --rose-600: #fb7185;
   }
 
-  html,
-  body {
-    height: 100%;
-    background-color: var(--slate-50);
-    font-family: var(--font-sans);
+  /* Page Wrapper */
+  main.max-w-7xl {
+    max-width: 80rem;
+    margin: 0 auto;
+    width: 100%;
+    padding: 2.5rem 1.5rem 4rem;
+    background-color: var(--bg-obsidian);
     color: var(--slate-800);
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-sans);
   }
 
-  body {
-    display: flex;
-    flex-direction: column;
-  }
-
-  body > .aura-bg {
-    flex: 0 0 auto;
-    overflow: visible;
-  }
-
-  .aura-content > main {
-    padding: 0;
-  }
-
-  body > footer {
-    margin-top: auto;
-  }
-
-  /* Scrollbars */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--slate-100);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--slate-300);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--slate-400);
-  }
-
-  #drawer-close {
-    position: relative;
-    padding: 0.5rem;
-    color: var(--slate-600);
-    border-radius: 0.75rem;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-
-  #drawer-close:hover {
-    color: var(--indigo-600);
-    background-color: var(--slate-100);
-  }
-
-  /* Main Container & Grid */
-  main {
-    flex: 1;
-    padding: 2rem 1rem;
-  }
-
-  @media (min-width: 640px) {
-    main {
-      padding: 2rem 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    main {
-      padding: 2rem 2rem;
-    }
-  }
-
+  /* Layout Grid */
   .main-grid {
     display: flex;
     flex-direction: column;
@@ -140,27 +79,24 @@
   }
 
   /* Sidebar */
-  aside {
+  aside#sidebar {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
   @media (min-width: 768px) {
-    aside {
-      width: 16rem;
+    aside#sidebar {
+      width: 18rem;
       flex-shrink: 0;
     }
   }
 
-  @media (min-width: 1024px) {
-    aside {
-      width: 18rem;
-    }
+  #mobile-sidebar-header {
+    display: none !important;
   }
 
-  /* Mobile Drawer */
   @media (max-width: 767px) {
     aside#sidebar {
       position: fixed;
@@ -168,21 +104,26 @@
       left: 0;
       z-index: 50;
       width: 18rem;
-      background: white;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-hairline);
       padding: 1.5rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
       transform: translateX(-100%);
-      transition: transform 0.3s ease-in-out;
+      transition: transform 0.3s ease;
     }
 
     aside#sidebar.open {
       transform: translateX(0);
     }
 
+    #mobile-sidebar-header {
+      display: flex !important;
+      border-color: var(--border-hairline) !important;
+    }
+
     #drawer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.4);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(4px);
       z-index: 45;
       display: none;
@@ -193,26 +134,33 @@
     }
   }
 
-  /* Panels & Cards */
+  /* Cards (Matches Product Cards on Home Page) */
   .card {
-    background: #ffffff;
-    border-radius: 1.5rem;
-    border: 1px solid rgba(226, 232, 240, 0.8);
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    padding: 1.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .card {
-      padding: 2rem;
-    }
-  }
-
-  /* Sidebar Navigation Menu */
-  .nav-list {
-    background: #ffffff;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-hairline);
     border-radius: 1rem;
-    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 1.75rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
+  }
+
+  /* Sidebar Avatar Override */
+  #sidebar-avatar {
+    background: var(--bg-elevated) !important;
+    color: var(--amber-400) !important;
+    border: 1px solid var(--border-hairline) !important;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1) !important;
+  }
+
+  /* Navigation Menu */
+  .nav-list {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
     padding: 0.5rem;
     display: flex;
     flex-direction: column;
@@ -224,66 +172,73 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.625rem 0.875rem;
-    border-radius: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.65rem;
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--slate-600);
+    color: var(--slate-500);
     background: transparent;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     text-align: left;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
 
   .nav-item:hover {
-    background-color: var(--slate-50);
-    color: var(--slate-900);
+    background-color: var(--bg-elevated);
+    color: #ffffff;
   }
 
   .nav-item.tab-active {
-    background-color: var(--slate-100);
-    color: var(--indigo-600);
+    background-color: var(--bg-elevated);
+    border-color: var(--border-hairline);
+    color: #ffffff;
     font-weight: 600;
   }
 
   .nav-item.tab-active svg {
-    color: var(--indigo-600);
+    color: var(--amber-400);
   }
 
-  /* Banner */
+  /* VIP Hero Banner (Matches Home Page Hero Aesthetic) */
   .vip-banner {
-    background: linear-gradient(to right, var(--slate-900), var(--indigo-950), var(--slate-900));
-    border-radius: 1.5rem;
-    padding: 1.5rem;
-    color: white;
+    background: linear-gradient(135deg, #161b22 0%, #11151c 60%, #1c1917 100%);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    padding: 2rem;
+    color: #ffffff;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 10px 15px -3px rgba(30, 27, 75, 0.2);
   }
 
-  @media (min-width: 640px) {
-    .vip-banner {
-      padding: 2rem;
-    }
+  .vip-banner::before {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
+    pointer-events: none;
   }
 
   .vip-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    background: rgba(251, 191, 36, 0.2);
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.4rem;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.25);
     color: var(--amber-400);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 0.75rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.85rem;
   }
 
-  /* Forms & Inputs */
+  /* Forms & Inputs (Matches Home Search Bar & Footer Input) */
   .form-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -298,76 +253,82 @@
 
   .form-label {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    color: var(--slate-700);
+    color: var(--slate-500);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     margin-bottom: 0.5rem;
   }
 
   .form-input {
     width: 100%;
-    padding: 0.625rem 1rem;
-    background-color: var(--slate-50);
-    border: 1px solid var(--slate-200);
-    border-radius: 0.75rem;
+    padding: 0.7rem 1rem;
+    background-color: var(--bg-obsidian);
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.6rem;
     font-size: 0.875rem;
-    color: var(--slate-800);
+    color: #ffffff;
     outline: none;
-    transition: all 0.2s;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .form-input:focus {
-    background-color: #fff;
-    border-color: var(--indigo-500);
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    border-color: var(--amber-500);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
   }
 
-  /* Buttons */
+  .form-input[readonly] {
+    color: var(--slate-500);
+    cursor: default;
+  }
+
+  /* Buttons (Matches Home Page White CTA & Dark "View Product" Buttons) */
   .btn-primary {
-    padding: 0.625rem 1.25rem;
-    background-color: var(--indigo-600);
-    color: #fff;
-    font-weight: 500;
-    font-size: 0.875rem;
-    border-radius: 0.75rem;
-    border: none;
+    padding: 0.65rem 1.25rem;
+    background-color: #ffffff;
+    color: #0d1015;
+    font-weight: 700;
+    font-size: 0.825rem;
+    border-radius: 0.6rem;
+    border: 1px solid #ffffff;
     cursor: pointer;
-    box-shadow: 0 1px 2px 0 rgba(79, 70, 229, 0.2);
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
   }
 
   .btn-primary:hover {
-    background-color: var(--indigo-700);
+    background-color: var(--amber-400);
+    border-color: var(--amber-400);
+    color: #0d1015;
   }
 
   .btn-secondary {
-    padding: 0.5rem 1rem;
-    background-color: var(--slate-100);
-    color: var(--slate-700);
-    font-size: 0.75rem;
+    padding: 0.55rem 1rem;
+    background-color: var(--bg-elevated);
+    color: #ffffff;
+    font-size: 0.78rem;
     font-weight: 600;
-    border-radius: 0.75rem;
-    border: none;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-hairline);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s ease;
   }
 
   .btn-secondary:hover {
-    background-color: var(--slate-200);
+    background-color: #262e3b;
+    border-color: var(--border-hover);
   }
 
   .btn-outline {
-    padding: 0.5rem 1rem;
+    padding: 0.55rem 1rem;
     background-color: transparent;
-    border: 1px solid var(--slate-200);
-    color: var(--slate-600);
-    font-size: 0.75rem;
+    border: 1px solid var(--border-hairline);
+    color: var(--slate-500);
+    font-size: 0.78rem;
     font-weight: 600;
-    border-radius: 0.75rem;
+    border-radius: 0.6rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
 
   .btn-outline:hover {
@@ -375,89 +336,129 @@
     color: var(--rose-600);
   }
 
-  /* General Utilities */
-  .hidden {
-    display: none !important;
-  }
-
-  .flex {
-    display: flex;
-  }
-
-  .flex-col {
-    flex-direction: column;
-  }
-
-  .items-center {
-    align-items: center;
-  }
-
-  .justify-between {
-    justify-content: space-between;
-  }
-
-  .gap-2 {
-    gap: 0.5rem;
-  }
-
-  .gap-3 {
-    gap: 0.75rem;
-  }
-
-  .gap-4 {
-    gap: 1rem;
-  }
-
-  .gap-6 {
-    gap: 1.5rem;
-  }
-
-  .w-full {
-    width: 100%;
-  }
-
-  .text-sm {
-    font-size: 0.875rem;
-  }
-
-  .text-xs {
-    font-size: 0.75rem;
-  }
-
-  .font-bold {
-    font-weight: 700;
-  }
-
-  .font-semibold {
-    font-weight: 600;
-  }
-
-  .text-slate-400 {
-    color: var(--slate-400);
-  }
-
-  .text-slate-500 {
+  .icon-btn {
+    background: transparent;
+    border: none;
     color: var(--slate-500);
+    cursor: pointer;
+    padding: 0.35rem;
+    border-radius: 0.5rem;
   }
 
-  .text-slate-700 {
-    color: var(--slate-700);
+  .icon-btn:hover {
+    color: #ffffff;
+    background-color: var(--bg-elevated);
   }
 
-  .text-slate-900 {
-    color: var(--slate-900);
+  /* =========================================================
+     REAL-WORLD METALLIC OBSIDIAN & GOLD CREDIT CARD
+     ========================================================= */
+  #tab-payments .card > div:last-child {
+    position: relative;
+    overflow: hidden;
+    max-width: 23rem !important;
+    height: 13.5rem !important;
+    border-radius: 1.15rem !important;
+    padding: 1.5rem !important;
+    
+    /* Deep metallic obsidian gradient matching SHOPI theme */
+    background: linear-gradient(135deg, #1b2028 0%, #0d1015 55%, #1f1a14 100%) !important;
+    border: 1px solid rgba(251, 191, 36, 0.35) !important;
+    box-shadow: 
+      0 20px 35px -10px rgba(0, 0, 0, 0.75),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+    color: #f8fafc !important;
   }
 
-  .text-indigo-600 {
-    color: var(--indigo-600);
+  /* Subtle glossy light reflection across the card */
+  #tab-payments .card > div:last-child::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -30%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.16), transparent 60%);
+    pointer-events: none;
   }
 
-  /* Toast */
+  /* Realistic Metallic EMV Chip */
+  #tab-payments .card > div:last-child::after {
+    content: "";
+    position: absolute;
+    top: 4.1rem;
+    left: 1.5rem;
+    width: 2.6rem;
+    height: 1.9rem;
+    border-radius: 0.35rem;
+    background: linear-gradient(135deg, #fde68a 0%, #d97706 50%, #92400e 100%);
+    border: 1px solid rgba(254, 243, 199, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+
+  /* VISA Logo Styling */
+  #tab-payments .card > div:last-child > div:first-child span:first-child {
+    font-size: 1.15rem !important;
+    font-weight: 900 !important;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    color: #ffffff !important;
+  }
+
+  /* "Primary" Pill Badge */
+  #tab-payments .card > div:last-child > div:first-child span:last-child {
+    background: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 0.2rem 0.6rem !important;
+    border-radius: 9999px !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Embossed Card Number (Pushed below the EMV chip) */
+  #tab-payments .card > div:last-child > div:nth-child(2) {
+    margin-top: 2.6rem;
+    font-family: "Courier New", Courier, monospace !important;
+    font-size: 1.15rem !important;
+    font-weight: 700;
+    letter-spacing: 0.22em !important;
+    color: #f3f4f6 !important;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Cardholder Name & Expiry Date */
+  #tab-payments .card > div:last-child > div:last-child {
+    font-size: 0.78rem !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #9ca3af !important;
+  }
+
+  /* Utility Classes */
+  .hidden { display: none !important; }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .gap-6 { gap: 1.5rem; }
+  .text-sm { font-size: 0.875rem; }
+  .text-xs { font-size: 0.75rem; }
+  .text-slate-400 { color: var(--slate-400) !important; }
+  .text-slate-500 { color: var(--slate-500) !important; }
+  .text-slate-900 { color: #ffffff !important; }
+
+  /* Toast Notification */
   #toast {
     position: fixed;
     bottom: 1.5rem;
     right: 1.5rem;
-    z-index: 50;
+    z-index: 60;
     transform: translateY(5rem);
     opacity: 0;
     pointer-events: none;
@@ -465,112 +466,18 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    background-color: var(--slate-900);
-    color: white;
-    padding: 0.75rem 1rem;
+    background-color: var(--bg-card);
+    color: #ffffff;
+    padding: 0.85rem 1.25rem;
     border-radius: 0.75rem;
-    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1);
-    border: 1px solid var(--slate-700);
+    border: 1px solid var(--amber-500);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
   }
 
   #toast.show {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
-  }
-
-  main.max-w-7xl {
-    --slate-50: #0b1220;
-    --slate-100: #111827;
-    --slate-200: #334155;
-    --slate-300: #cbd5e1;
-    --slate-400: #94a3b8;
-    --slate-500: #a1afc2;
-    --slate-600: #cbd5e1;
-    --slate-700: #e2e8f0;
-    --slate-800: #e2e8f0;
-    --slate-900: #f8fafc;
-    --indigo-50: #1e1b4b;
-    --indigo-100: #312e81;
-    --indigo-200: #c7d2fe;
-    --indigo-500: #818cf8;
-    --indigo-600: #a5b4fc;
-    --indigo-700: #c7d2fe;
-    --indigo-950: #c7d2fe;
-    --rose-50: #4c1d2b;
-    --rose-600: #fda4af;
-    --amber-50: #422006;
-    --amber-600: #fcd34d;
-    --emerald-50: #064e3b;
-  }
-
-  .card,
-  .nav-list {
-    background: #111827;
-    border-color: #263449;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  }
-
-  .nav-item:hover {
-    background-color: #1e293b;
-    color: #f8fafc;
-  }
-
-  .nav-item.tab-active {
-    background-color: #1e293b;
-    color: #c7d2fe;
-  }
-
-  .nav-item.tab-active svg {
-    color: #c7d2fe;
-  }
-
-  .vip-banner {
-    background: linear-gradient(to right, #0f172a, #1e1b4b, #0f172a);
-  }
-
-  .form-input:focus {
-    background-color: #1e293b;
-    color: #f8fafc;
-  }
-
-  .btn-secondary {
-    background-color: #263449;
-    color: #e2e8f0;
-  }
-
-  .btn-secondary:hover {
-    background-color: #334155;
-  }
-
-  #mobile-sidebar-header {
-    padding: 0.5rem 0.75rem !important;
-    background: #1e293b;
-    border: 1px solid #334155 !important;
-    border-radius: 9999px;
-  }
-
-  #drawer-close {
-    color: #cbd5e1;
-  }
-
-  #drawer-close:hover {
-    color: #fff;
-    background-color: #334155;
-  }
-
-  #sidebar-avatar {
-    box-shadow: 0 0 0 4px #1e1b4b !important;
-  }
-
-  #tab-payments .card > div[style*="linear-gradient(to top right"] {
-    background: linear-gradient(to top right, #1e293b, #334155) !important;
-  }
-
-  @media (max-width: 767px) {
-    aside#sidebar {
-      background: #0f172a;
-    }
   }
 </style>
 
@@ -606,8 +513,8 @@
             style="position: absolute; bottom: 0; right: 0; background: var(--emerald-500); width: 1rem; height: 1rem; border-radius: 9999px; border: 2px solid #fff;"
             title="Active Customer"></span>
         </div>
-        <h2 id="sidebar-name" style="font-weight: 700; color: var(--slate-900); font-size: 1rem;">You name</h2>
-        <p style="font-size: 0.75rem; color: var(--slate-500); margin-top: 0.25rem;">email@example.com</p>
+        <h2 id="sidebar-name" style="font-weight: 700; color: var(--slate-900); font-size: 1rem;">{{ user.username|default:"Customer" }}</h2>
+        <p style="font-size: 0.75rem; color: var(--slate-500); margin-top: 0.25rem;">{{ user.email|default:"" }}</p>
 
         <div
           style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-around; text-align: center;">
@@ -703,7 +610,7 @@
         </button>
 
         <div style="padding-top: 0.5rem; border-top: 1px solid var(--slate-100);">
-          <button onclick="handleSignOut()" class="nav-item" style="color: var(--rose-600);">
+          <a href="{% url 'logout' %}" class="nav-item" style="color: var(--rose-600); text-decoration: none;">
             <div class="flex items-center gap-3">
               <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -712,7 +619,7 @@
               </svg>
               <span>Sign Out</span>
             </div>
-          </button>
+          </a>
         </div>
 
       </nav>
@@ -790,7 +697,7 @@
             <div class="flex items-center gap-6">
               <div id="form-avatar-preview"
                 style="width: 5rem; height: 5rem; border-radius: 9999px; background: var(--indigo-100); color: var(--indigo-700); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem; border: 4px solid var(--slate-100); overflow: hidden;">
-                SJ
+                {{ user.username|slice:":2"|upper }}
               </div>
               <div>
                 <div class="flex gap-3">
@@ -809,20 +716,20 @@
 
             <div class="form-grid">
               <div>
-                <label class="form-label">First Name</label>
-                <input type="text" id="input-first-name" value="Sophia" required class="form-input">
+                <label class="form-label">Username</label>
+                <input type="text" id="input-first-name" value="{{ user.username|default:'' }}" required class="form-input" readonly>
               </div>
               <div>
-                <label class="form-label">Last Name</label>
-                <input type="text" id="input-last-name" value="Jenkins" required class="form-input">
+                <label class="form-label">Account Role</label>
+                <input type="text" id="input-last-name" value="Customer" class="form-input" readonly>
               </div>
               <div>
                 <label class="form-label">Email Address</label>
-                <input type="email" id="input-email" value="sophia.jenkins@example.com" required class="form-input">
+                <input type="email" id="input-email" value="{{ user.email|default:'' }}" required class="form-input" readonly>
               </div>
               <div>
-                <label class="form-label">Phone Number</label>
-                <input type="tel" id="input-phone" value="+1 (555) 234-5678" class="form-input">
+                <label class="form-label">Database Status</label>
+                <input type="text" id="input-phone" value="Active (shopi MySQL)" class="form-input" readonly>
               </div>
             </div>
           </form>
@@ -890,7 +797,7 @@
               style="padding: 1.25rem; border: 2px solid rgba(99, 102, 241, 0.3); background: rgba(238, 242, 255, 0.2); border-radius: 1rem; position: relative;">
               <span
                 style="position: absolute; top: 1rem; right: 1rem; background: var(--indigo-100); color: var(--indigo-700); font-weight: 700; font-size: 0.625rem; padding: 0.125rem 0.5rem; border-radius: 0.375rem; text-transform: uppercase;">Default</span>
-              <p style="font-weight: 700; font-size: 0.875rem; color: var(--slate-900);">Sophia Jenkins</p>
+              <p style="font-weight: 700; font-size: 0.875rem; color: var(--slate-900);">{{ user.username|default:"Customer" }} </p>
               <p class="text-xs text-slate-500" style="margin-top: 0.5rem; line-height: 1.4;">
                 742 Evergreen Terrace<br>Apt 4B<br>Springfield, OR 97477
               </p>
@@ -918,9 +825,9 @@
               <span
                 style="font-size: 0.625rem; background: rgba(255,255,255,0.2); padding: 0.125rem 0.5rem; border-radius: 0.25rem;">Primary</span>
             </div>
-            <div style="font-family: monospace; font-size: 0.875rem; letter-spacing: 0.2em;">•••• •••• •••• 4242</div>
+            <div style="font-family: monospace; font-size: 0.875rem; letter-spacing: 0.2em;">•••• •••• •••• xxxx</div>
             <div class="flex justify-between items-center text-xs" style="color: var(--slate-300);">
-              <span>Sophia Jenkins</span>
+              <span>{{ user.username|default:"Customer" }}</span>
               <span>08/28</span>
             </div>
           </div>
@@ -1042,7 +949,7 @@
   }
 
   function handleSignOut() {
-    showToast('Signed out of session.');
+    window.location.href = "{% url 'logout' %}";
   }
 
   const mobileBtn = document.getElementById('mobile-menu-btn');
