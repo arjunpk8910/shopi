@@ -33,6 +33,10 @@ def cart(request):
     return render(request, 'cart.html')
 
 
+def wishlist(request):
+    return render(request, 'wishlist.html')
+
+
 def auth_view(request):
     if request.session.get('shopi_username'):
         return redirect('account')

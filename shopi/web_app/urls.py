@@ -18,7 +18,10 @@ urlpatterns = [
     path('login/', views.auth_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     
+    path('cart/', views.cart, name='cart_direct'),
     path('home/cart/', views.cart, name='cart'),
+    path('wishlist/', views.wishlist, name='wishlist'),
+    path('home/wishlist/', views.wishlist, name='home_wishlist'),
     path('home/Wireless_Headphones/', views.Wireless_Headphones, name='Wireless_Headphones'),
     path('home/Classic-Sneakers/', views.Classic_Sneakers, name='Classic_Sneakers'),
     path('home/Leather-Backpack/', views.Leather_Backpack, name='Leather_Backpack'),

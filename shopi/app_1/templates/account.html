@@ -479,9 +479,214 @@
     opacity: 1;
     pointer-events: auto;
   }
+
+  /* Mobile Account Header & Tabs */
+  .mobile-account-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .mobile-account-user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .mobile-chip-avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: var(--amber-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .mobile-drawer-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    color: var(--slate-300);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-tab-scroller {
+    display: none;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .m-pill {
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+    color: var(--slate-400);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .m-pill.active {
+    background: var(--amber-500);
+    color: #090b0e;
+    border-color: var(--amber-500);
+  }
+
+  /* Account Cart & Wishlist Styles */
+  .account-cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 1.25rem;
+    align-items: center;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .account-cart-item:hover {
+    border-color: var(--border-hover);
+  }
+
+  .account-cart-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    background: #000;
+    border: 1px solid var(--border-hairline);
+  }
+
+  .account-cart-info h4 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .account-cart-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--slate-400);
+  }
+
+  .account-cart-price {
+    font-family: monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--amber-400);
+  }
+
+  .account-wishlist-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+  }
+
+  .account-wishlist-card:hover {
+    border-color: var(--border-hover);
+  }
+
+  .account-wishlist-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    background: #000;
+  }
+
+  .account-wishlist-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  @media (max-width: 767px) {
+    .mobile-account-bar {
+      display: flex;
+    }
+    .mobile-tab-scroller {
+      display: flex;
+    }
+    main.max-w-7xl {
+      padding: 1.25rem 0.85rem 3rem;
+    }
+    .account-cart-item {
+      grid-template-columns: 65px 1fr;
+      gap: 0.75rem;
+    }
+    .account-cart-item > div:last-child {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 0.5rem;
+      margin-top: 0.25rem;
+    }
+  }
 </style>
 
 <main class="max-w-7xl">
+  <!-- Mobile Account Navigation Header (Visible < 768px) -->
+  <div class="mobile-account-bar">
+    <div class="mobile-account-user-chip">
+      <div class="mobile-chip-avatar">{{ user.username|slice:":2"|upper }}</div>
+      <div>
+        <strong style="color: #ffffff; font-size: 0.9rem;">{{ user.username|default:"Customer" }}</strong>
+        <span style="display: block; font-size: 0.72rem; color: var(--amber-400);">Gold VIP Tier</span>
+      </div>
+    </div>
+    <button type="button" class="mobile-drawer-toggle-btn" id="account-drawer-toggle" aria-label="Open Account Menu">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+      <span>Settings</span>
+    </button>
+  </div>
+
+  <!-- Mobile Scrollable Pill Tabs -->
+  <div class="mobile-tab-scroller">
+    <button type="button" onclick="switchTab('profile')" id="m-nav-profile" class="m-pill active">Overview</button>
+    <button type="button" onclick="switchTab('cart')" id="m-nav-cart" class="m-pill">
+      Active Cart (<span class="account-cart-count">0</span>)
+    </button>
+    <button type="button" onclick="switchTab('wishlist')" id="m-nav-wishlist" class="m-pill">
+      Wishlist (<span class="account-wishlist-count">0</span>)
+    </button>
+    <button type="button" onclick="switchTab('orders')" id="m-nav-orders" class="m-pill">Orders</button>
+    <button type="button" onclick="switchTab('addresses')" id="m-nav-addresses" class="m-pill">Addresses</button>
+    <button type="button" onclick="switchTab('payments')" id="m-nav-payments" class="m-pill">Payments</button>
+    <button type="button" onclick="switchTab('security')" id="m-nav-security" class="m-pill">Security</button>
+  </div>
+
   <div class="main-grid">
 
     <!-- Drawer Overlay -->
@@ -545,8 +750,33 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
-            <span>Personal Profile</span>
+            <span>Overview & Profile</span>
           </div>
+        </button>
+
+        <button onclick="switchTab('cart')" id="nav-cart" class="nav-item">
+          <div class="flex items-center gap-3">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <span>Active Cart</span>
+          </div>
+          <span class="account-cart-count"
+            style="font-size: 0.75rem; background: var(--amber-50); color: var(--amber-500); padding: 0.125rem 0.5rem; border-radius: 9999px; font-weight: 700;">0</span>
+        </button>
+
+        <button onclick="switchTab('wishlist')" id="nav-wishlist" class="nav-item">
+          <div class="flex items-center gap-3">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+              </path>
+            </svg>
+            <span>Saved Wishlist</span>
+          </div>
+          <span class="account-wishlist-count"
+            style="font-size: 0.75rem; background: var(--rose-50); color: var(--rose-600); padding: 0.125rem 0.5rem; border-radius: 9999px; font-weight: 700;">0</span>
         </button>
 
         <button onclick="switchTab('orders')" id="nav-orders" class="nav-item">
@@ -583,19 +813,6 @@
             </svg>
             <span>Payment Methods</span>
           </div>
-        </button>
-
-        <button onclick="switchTab('wishlist')" id="nav-wishlist" class="nav-item">
-          <div class="flex items-center gap-3">
-            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
-              </path>
-            </svg>
-            <span>Saved Wishlist</span>
-          </div>
-          <span
-            style="font-size: 0.75rem; background: var(--rose-50); color: var(--rose-600); padding: 0.125rem 0.5rem; border-radius: 9999px; font-weight: 600;">1</span>
         </button>
 
         <button onclick="switchTab('security')" id="nav-security" class="nav-item">
@@ -654,7 +871,7 @@
                 </svg>
                 Lumina Gold VIP Tier
               </div>
-              <h1 style="font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em;">Welcome back, Sophia!</h1>
+              <h1 style="font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em;">Welcome back, {{ user.username|default:"Customer" }}!</h1>
               <p style="color: var(--slate-300); font-size: 0.875rem; margin-top: 0.25rem;">Enjoy free 2-day express
                 shipping and 3x reward multiplier this season.</p>
             </div>
@@ -675,6 +892,23 @@
                 Redeem
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Active Shopping Bag Overview Card -->
+        <div class="card" id="overview-cart-card">
+          <div class="flex items-center justify-between"
+            style="padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-hairline); margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h3 style="font-size: 1.125rem; font-weight: 700; color: #ffffff;">Active Shopping Cart</h3>
+              <p class="text-sm text-slate-500">Items currently added to your shopping bag.</p>
+            </div>
+            <button type="button" onclick="switchTab('cart')" class="btn-primary" style="font-size: 0.8rem; padding: 0.5rem 1rem;">
+              Manage Cart (<span class="account-cart-count">0</span>) &rarr;
+            </button>
+          </div>
+          <div id="overview-cart-items-preview">
+            <!-- Dynamically rendered -->
           </div>
         </div>
 
@@ -735,6 +969,40 @@
           </form>
         </div>
 
+      </div>
+
+      <!-- TAB: ACTIVE CART -->
+      <div id="tab-cart" class="hidden" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="card">
+          <div class="flex items-center justify-between"
+            style="padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-hairline); margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h3 style="font-size: 1.125rem; font-weight: 700; color: #ffffff;">Your Active Shopping Cart</h3>
+              <p class="text-sm text-slate-500">Live items in your bag from the products catalog.</p>
+            </div>
+            <div class="flex gap-3">
+              <a href="{% url 'cart' %}" class="btn-primary" style="text-decoration: none; font-size: 0.82rem; padding: 0.6rem 1.1rem;">
+                Open Full Cart Page &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Items list container -->
+          <div id="account-cart-items-container" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Quick checkout bar -->
+          <div id="account-cart-footer" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-hairline); display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.85rem; color: var(--slate-400);">Estimated Total:</span>
+              <strong id="account-cart-total" style="font-size: 1.35rem; color: var(--amber-400); margin-left: 0.5rem; font-family: monospace;">$0.00</strong>
+            </div>
+            <a href="{% url 'cart' %}" class="btn-primary" style="text-decoration: none; padding: 0.75rem 1.5rem; font-weight: 700;">
+              Checkout Bag &rarr;
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 2: ORDERS -->
@@ -838,21 +1106,18 @@
       <div id="tab-wishlist" class="hidden" style="display: flex; flex-direction: column; gap: 1.5rem;">
         <div class="card">
           <div class="flex items-center justify-between"
-            style="padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-100); margin-bottom: 1.5rem;">
+            style="padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-hairline); margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900);">Saved Wishlist (1)</h3>
-              <p class="text-sm text-slate-500">Items saved for later.</p>
+              <h3 style="font-size: 1.125rem; font-weight: 700; color: #ffffff;">Saved Wishlist</h3>
+              <p class="text-sm text-slate-500">Items you've bookmarked for later review or purchase.</p>
             </div>
+            <a href="{% url 'wishlist' %}" class="btn-primary" style="font-size: 0.8rem; text-decoration: none; padding: 0.5rem 1rem;">
+              Full Wishlist Page &rarr;
+            </a>
           </div>
-          <div style="border: 1px solid var(--slate-200); border-radius: 1rem; padding: 1rem; max-width: 16rem;">
-            <div
-              style="height: 8rem; background: var(--slate-100); border-radius: 0.75rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--slate-400); font-size: 0.875rem;">
-              Keyboard</div>
-            <h4 style="font-size: 0.875rem; font-weight: 700; color: var(--slate-900);">Lumina Tactile Pro</h4>
-            <p style="color: var(--indigo-600); font-weight: 700; font-size: 0.875rem; margin-top: 0.25rem;">$159.00
-            </p>
-            <button onclick="showToast('Added to cart!')" class="btn-secondary"
-              style="width: 100%; margin-top: 1rem;">Add to Cart</button>
+
+          <div id="account-wishlist-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem;">
+            <!-- Dynamically rendered -->
           </div>
         </div>
       </div>
@@ -886,35 +1151,277 @@
 
 <script>
   function switchTab(tabId) {
-    const tabs = ['profile', 'orders', 'addresses', 'payments', 'wishlist', 'security'];
+    const tabs = ['profile', 'cart', 'orders', 'addresses', 'payments', 'wishlist', 'security'];
+    if (!tabs.includes(tabId)) tabId = 'profile';
 
     tabs.forEach(t => {
       const pane = document.getElementById(`tab-${t}`);
       const nav = document.getElementById(`nav-${t}`);
+      const mNav = document.getElementById(`m-nav-${t}`);
+
       if (pane) pane.classList.add('hidden');
       if (nav) nav.classList.remove('tab-active');
+      if (mNav) mNav.classList.remove('active');
     });
 
     const activePane = document.getElementById(`tab-${tabId}`);
     const activeNav = document.getElementById(`nav-${tabId}`);
+    const activeMNav = document.getElementById(`m-nav-${tabId}`);
+
     if (activePane) activePane.classList.remove('hidden');
     if (activeNav) activeNav.classList.add('tab-active');
+    if (activeMNav) activeMNav.classList.add('active');
+
+    // Update URL hash without jumping page
+    if (history.replaceState) {
+      history.replaceState(null, null, '#' + tabId);
+    } else {
+      window.location.hash = tabId;
+    }
+
+    if (tabId === 'cart' || tabId === 'profile') renderAccountCart();
+    if (tabId === 'wishlist') renderAccountWishlist();
 
     closeDrawer();
   }
 
+  // --- Render Account Cart ---
+  function renderAccountCart() {
+    if (!window.ShopiCart) return;
+
+    const items = ShopiCart.get();
+    const summary = ShopiCart.getSummary();
+    const fullContainer = document.getElementById('account-cart-items-container');
+    const footer = document.getElementById('account-cart-footer');
+    const totalEl = document.getElementById('account-cart-total');
+    const previewContainer = document.getElementById('overview-cart-items-preview');
+
+    // Update badges
+    document.querySelectorAll('.account-cart-count').forEach(badge => {
+      badge.textContent = summary.count;
+    });
+
+    // Overview Tab Preview
+    if (previewContainer) {
+      if (items.length === 0) {
+        previewContainer.innerHTML = `
+          <div style="padding: 1.25rem; background: var(--bg-elevated); border: 1px dashed var(--border-hairline); border-radius: 0.75rem; text-align: center;">
+            <p style="color: var(--slate-400); font-size: 0.9rem; margin-bottom: 0.75rem;">Your active shopping bag is currently empty.</p>
+            <a href="/home/#premium" class="btn-primary" style="font-size: 0.8rem; text-decoration: none; padding: 0.5rem 1rem;">
+              Explore Collection &rarr;
+            </a>
+          </div>
+        `;
+      } else {
+        let previewHtml = `
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: var(--slate-400);">
+              <span>${summary.count} item${summary.count === 1 ? '' : 's'} in cart</span>
+              <span style="color: var(--amber-400); font-weight: 700; font-family: monospace;">Subtotal: $${summary.subtotal.toFixed(2)}</span>
+            </div>
+            <div style="display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.5rem;">
+        `;
+        items.forEach(item => {
+          previewHtml += `
+            <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 0.65rem; padding: 0.5rem 0.75rem; flex-shrink: 0;">
+              <img src="${item.image || '/static/shopping-bag.svg'}" alt="${item.name}" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;" onerror="this.src='/static/shopping-bag.svg'">
+              <div>
+                <strong style="color: #ffffff; font-size: 0.82rem; display: block; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.name}</strong>
+                <span style="font-size: 0.75rem; color: var(--slate-400);">Qty: ${item.qty} &bull; $${(parseFloat(item.price) * item.qty).toFixed(2)}</span>
+              </div>
+            </div>
+          `;
+        });
+        previewHtml += `
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.25rem;">
+              <a href="{% url 'cart' %}" class="btn-primary" style="font-size: 0.8rem; text-decoration: none; padding: 0.5rem 1rem;">
+                Proceed to Checkout ($${summary.total.toFixed(2)}) &rarr;
+              </a>
+            </div>
+          </div>
+        `;
+        previewContainer.innerHTML = previewHtml;
+      }
+    }
+
+    // Dedicated Cart Tab Content
+    if (fullContainer) {
+      if (items.length === 0) {
+        fullContainer.innerHTML = `
+          <div style="padding: 3rem 1.5rem; text-align: center; background: var(--bg-elevated); border: 1px dashed var(--border-hairline); border-radius: 0.75rem;">
+            <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" style="color: var(--slate-400); margin: 0 auto 1rem;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <h4 style="font-size: 1.15rem; color: #ffffff; margin-bottom: 0.5rem;">Your shopping cart is empty</h4>
+            <p style="color: var(--slate-400); font-size: 0.875rem; margin-bottom: 1.25rem;">Explore our curated hardware and lifestyle catalog to add products.</p>
+            <a href="/home/" class="btn-primary" style="text-decoration: none; padding: 0.65rem 1.5rem; font-weight: 700;">
+              Discover Products &rarr;
+            </a>
+          </div>
+        `;
+        if (footer) footer.style.display = 'none';
+        return;
+      }
+
+      let cartHtml = '';
+      items.forEach(item => {
+        const lineTotal = ((parseFloat(item.price) || 0) * (parseInt(item.qty, 10) || 1)).toFixed(2);
+        cartHtml += `
+          <div class="account-cart-item" data-id="${item.id}">
+            <img src="${item.image || '/static/shopping-bag.svg'}" alt="${item.name}" class="account-cart-img" onerror="this.src='/static/shopping-bag.svg'">
+            <div class="account-cart-info">
+              <h4>${item.name}</h4>
+              <p>Unit Price: $${parseFloat(item.price).toFixed(2)} &bull; Variant: ${item.color || 'Standard'}</p>
+              <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
+                <div style="display: inline-flex; align-items: center; border: 1px solid var(--border-hairline); border-radius: 6px; overflow: hidden; background: var(--bg-card);">
+                  <button type="button" class="acc-dec-btn" data-id="${item.id}" style="background: transparent; border: none; color: #ffffff; width: 28px; height: 28px; cursor: pointer; font-size: 1rem;">−</button>
+                  <span style="min-width: 28px; text-align: center; font-weight: 700; font-family: monospace; font-size: 0.85rem; color: #ffffff;">${item.qty}</span>
+                  <button type="button" class="acc-inc-btn" data-id="${item.id}" style="background: transparent; border: none; color: #ffffff; width: 28px; height: 28px; cursor: pointer; font-size: 1rem;">+</button>
+                </div>
+                <button type="button" class="acc-rem-btn" data-id="${item.id}" style="background: transparent; border: none; color: var(--rose-600); font-size: 0.8rem; cursor: pointer; font-weight: 600;">
+                  Remove
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="account-cart-price">$${lineTotal}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      fullContainer.innerHTML = cartHtml;
+      if (footer) {
+        footer.style.display = 'flex';
+        if (totalEl) totalEl.textContent = `$${summary.total.toFixed(2)}`;
+      }
+    }
+  }
+
+  // --- Render Account Wishlist ---
+  function renderAccountWishlist() {
+    if (!window.ShopiWishlist) return;
+
+    const items = ShopiWishlist.get();
+    const count = items.length;
+    const grid = document.getElementById('account-wishlist-grid');
+
+    document.querySelectorAll('.account-wishlist-count').forEach(badge => {
+      badge.textContent = count;
+    });
+
+    if (!grid) return;
+
+    if (count === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center; background: var(--bg-elevated); border: 1px dashed var(--border-hairline); border-radius: 0.75rem;">
+          <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" style="color: #f43f5e; margin: 0 auto 1rem;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+          </svg>
+          <h4 style="font-size: 1.15rem; color: #ffffff; margin-bottom: 0.5rem;">Your saved wishlist is empty</h4>
+          <p style="color: var(--slate-400); font-size: 0.875rem; margin-bottom: 1.25rem;">Bookmark products while browsing to keep track of them here.</p>
+          <a href="/home/" class="btn-primary" style="text-decoration: none; padding: 0.65rem 1.5rem; font-weight: 700;">
+            Discover Products &rarr;
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    let wishlistHtml = '';
+    items.forEach(item => {
+      wishlistHtml += `
+        <div class="account-wishlist-card" data-id="${item.id}">
+          <img src="${item.image || '/static/shopping-bag.svg'}" alt="${item.name}" class="account-wishlist-img" onerror="this.src='/static/shopping-bag.svg'">
+          <div class="account-wishlist-body">
+            <span style="font-size: 0.72rem; color: var(--amber-400); font-family: monospace; text-transform: uppercase;">${item.category || 'Gear'}</span>
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: #ffffff; margin: 4px 0 6px;">${item.name}</h4>
+            <div style="font-family: monospace; font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 1rem;">$${parseFloat(item.price).toFixed(2)}</div>
+            <div style="display: flex; gap: 0.5rem; margin-top: auto;">
+              <button type="button" class="btn-primary acc-wish-add-cart" data-id="${item.id}" style="flex: 1; font-size: 0.78rem; padding: 0.5rem 0.75rem;">
+                Add to Cart
+              </button>
+              <button type="button" class="btn-outline acc-wish-remove" data-id="${item.id}" style="padding: 0.5rem 0.65rem; color: var(--rose-600); border-color: rgba(244, 63, 94, 0.3);">
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    grid.innerHTML = wishlistHtml;
+  }
+
+  // --- Cart & Wishlist Interaction Handlers ---
+  document.addEventListener('click', function(e) {
+    // Quantity decrease
+    const dec = e.target.closest('.acc-dec-btn');
+    if (dec) {
+      const id = dec.dataset.id;
+      const item = ShopiCart.get().find(i => i.id === id);
+      if (item) ShopiCart.updateQty(id, (item.qty || 1) - 1);
+      return;
+    }
+
+    // Quantity increase
+    const inc = e.target.closest('.acc-inc-btn');
+    if (inc) {
+      const id = inc.dataset.id;
+      const item = ShopiCart.get().find(i => i.id === id);
+      if (item) ShopiCart.updateQty(id, (item.qty || 1) + 1);
+      return;
+    }
+
+    // Remove from cart
+    const rem = e.target.closest('.acc-rem-btn');
+    if (rem) {
+      const id = rem.dataset.id;
+      const item = ShopiCart.get().find(i => i.id === id);
+      ShopiCart.remove(id);
+      showToast(`Removed ${item ? item.name : 'item'} from your cart.`);
+      return;
+    }
+
+    // Wishlist Add to Cart
+    const wishAdd = e.target.closest('.acc-wish-add-cart');
+    if (wishAdd) {
+      const id = wishAdd.dataset.id;
+      const item = ShopiWishlist.get().find(i => i.id === id);
+      if (item && window.ShopiCart) {
+        ShopiCart.add(item, 1);
+        showToast(`Added ${item.name} to cart!`);
+      }
+      return;
+    }
+
+    // Wishlist Remove
+    const wishRem = e.target.closest('.acc-wish-remove');
+    if (wishRem) {
+      const id = wishRem.dataset.id;
+      const item = ShopiWishlist.get().find(i => i.id === id);
+      ShopiWishlist.remove(id);
+      showToast(`Removed ${item ? item.name : 'item'} from wishlist.`);
+      return;
+    }
+  });
+
+  // Toast Helper
   let toastTimeout;
   function showToast(message) {
+    if (window.ShopiStore && window.ShopiStore.showToast) {
+      window.ShopiStore.showToast(message);
+      return;
+    }
     const toast = document.getElementById('toast');
+    if (!toast) return;
     const toastMsg = document.getElementById('toast-message');
-    toastMsg.textContent = message;
+    if (toastMsg) toastMsg.textContent = message;
 
     clearTimeout(toastTimeout);
     toast.classList.add('show');
-
-    toastTimeout = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3000);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
   }
 
   function previewImage(input) {
@@ -924,8 +1431,8 @@
         const formPreview = document.getElementById('form-avatar-preview');
         const sidebarAvatar = document.getElementById('sidebar-avatar');
 
-        formPreview.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px;">`;
-        sidebarAvatar.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px;">`;
+        if (formPreview) formPreview.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px;">`;
+        if (sidebarAvatar) sidebarAvatar.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px;">`;
         showToast('Profile image updated.');
       };
       reader.readAsDataURL(input.files[0]);
@@ -935,40 +1442,61 @@
   function removeAvatar() {
     const formPreview = document.getElementById('form-avatar-preview');
     const sidebarAvatar = document.getElementById('sidebar-avatar');
-    formPreview.innerHTML = 'SJ';
-    sidebarAvatar.innerHTML = 'SJ';
+    if (formPreview) formPreview.innerHTML = '👤';
+    if (sidebarAvatar) sidebarAvatar.innerHTML = '👤';
     showToast('Avatar reset to default.');
   }
 
   function handleSaveProfile(e) {
     e.preventDefault();
-    const firstName = document.getElementById('input-first-name').value;
-    const lastName = document.getElementById('input-last-name').value;
-    document.getElementById('sidebar-name').textContent = `${firstName} ${lastName}`;
+    const firstName = document.getElementById('input-first-name')?.value || '';
+    const lastName = document.getElementById('input-last-name')?.value || '';
+    const sidebarName = document.getElementById('sidebar-name');
+    if (sidebarName) sidebarName.textContent = `${firstName} ${lastName}`;
     showToast('Profile saved successfully.');
   }
 
-  function handleSignOut() {
-    window.location.href = "{% url 'logout' %}";
-  }
-
-  const mobileBtn = document.getElementById('mobile-menu-btn');
+  // Mobile Drawer Toggle
+  const accountDrawerBtn = document.getElementById('account-drawer-toggle');
   const drawerClose = document.getElementById('drawer-close');
   const drawerOverlay = document.getElementById('drawer-overlay');
   const sidebar = document.getElementById('sidebar');
 
   function openDrawer() {
-    sidebar.classList.add('open');
-    drawerOverlay.classList.add('open');
+    if (sidebar) sidebar.classList.add('open');
+    if (drawerOverlay) drawerOverlay.classList.add('open');
   }
 
   function closeDrawer() {
-    sidebar.classList.remove('open');
-    drawerOverlay.classList.remove('open');
+    if (sidebar) sidebar.classList.remove('open');
+    if (drawerOverlay) drawerOverlay.classList.remove('open');
   }
 
-  if (mobileBtn) mobileBtn.addEventListener('click', openDrawer);
+  if (accountDrawerBtn) accountDrawerBtn.addEventListener('click', openDrawer);
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+
+  // Initialize on Load
+  document.addEventListener('DOMContentLoaded', () => {
+    // Initial Render
+    renderAccountCart();
+    renderAccountWishlist();
+
+    // Check URL Hash (e.g., #cart, #wishlist, #orders)
+    const hash = window.location.hash.replace('#', '');
+    if (hash && ['profile', 'cart', 'orders', 'addresses', 'payments', 'wishlist', 'security'].includes(hash)) {
+      switchTab(hash);
+    } else {
+      switchTab('profile');
+    }
+  });
+
+  // Listen to store updates
+  window.addEventListener('shopi:cart-updated', renderAccountCart);
+  window.addEventListener('shopi:wishlist-updated', renderAccountWishlist);
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash) switchTab(hash);
+  });
 </script>
 
 {% endblock content %}

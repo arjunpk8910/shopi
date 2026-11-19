@@ -1,0 +1,401 @@
+{% extends "header-footer.html" %}
+{% load static %}
+{% block title %}Saved Wishlist — Shopi{% endblock %}
+
+{% block head_extra %}
+<style>
+  .wishlist-page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    color: var(--text-primary, #cbd5e1);
+  }
+
+  .wishlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+  }
+
+  .wishlist-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+  }
+
+  .wishlist-header h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-strong, #f8fafc);
+    margin: 0;
+  }
+
+  .wishlist-count-pill {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    color: #f43f5e;
+    background: rgba(244, 63, 94, 0.12);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill, 9999px);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    font-weight: 600;
+  }
+
+  .clear-wishlist-btn {
+    background: transparent;
+    border: 1px solid var(--hairline, rgba(255, 255, 255, 0.1));
+    color: var(--text-muted, #94a3b8);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-control, 8px);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--duration-fast, 150ms) ease;
+  }
+
+  .clear-wishlist-btn:hover {
+    color: var(--danger, #f87171);
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.08);
+  }
+
+  /* Wishlist Grid */
+  .wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .wishlist-card {
+    background: var(--surface-card, #141923);
+    border: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+    border-radius: var(--radius-card, 16px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transition: border-color var(--duration-fast, 150ms) ease, transform var(--duration-fast, 150ms) ease;
+    position: relative;
+  }
+
+  .wishlist-card:hover {
+    border-color: var(--hairline-strong, rgba(255, 255, 255, 0.16));
+    transform: translateY(-2px);
+  }
+
+  .wishlist-img-box {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background: var(--surface-raised, #1a2230);
+    overflow: hidden;
+  }
+
+  .wishlist-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-fast, 150ms) ease;
+  }
+
+  .wishlist-card:hover .wishlist-img {
+    transform: scale(1.04);
+  }
+
+  .wishlist-remove-icon-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill, 9999px);
+    background: rgba(13, 17, 23, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--hairline, rgba(255, 255, 255, 0.1));
+    color: var(--text-muted, #94a3b8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--duration-fast, 150ms) ease;
+  }
+
+  .wishlist-remove-icon-btn:hover {
+    background: #f43f5e;
+    color: white;
+    border-color: #f43f5e;
+  }
+
+  .wishlist-card-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .wishlist-category {
+    font-size: 0.75rem;
+    font-family: var(--font-mono, monospace);
+    color: var(--accent, #e5a93c);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .wishlist-item-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-strong, #ffffff);
+    margin: 0 0 0.5rem;
+    text-decoration: none;
+    line-height: 1.35;
+  }
+
+  .wishlist-item-title:hover {
+    color: var(--accent, #e5a93c);
+  }
+
+  .wishlist-price-tag {
+    font-family: var(--font-mono, monospace);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-strong, #f1f5f9);
+    margin-bottom: 1.25rem;
+  }
+
+  .wishlist-btn-row {
+    margin-top: auto;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .wishlist-add-cart-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--accent, #e5a93c);
+    color: var(--bg-deep, #090b0e);
+    border: none;
+    border-radius: var(--radius-control, 8px);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all var(--duration-fast, 150ms) ease;
+  }
+
+  .wishlist-add-cart-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(229, 169, 60, 0.3);
+  }
+
+  /* Empty State */
+  .wishlist-empty-card {
+    background: var(--surface-card, #141923);
+    border: 1px solid var(--hairline, rgba(255, 255, 255, 0.08));
+    border-radius: var(--radius-panel, 20px);
+    padding: 4rem 2rem;
+    text-align: center;
+    grid-column: 1 / -1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .wishlist-empty-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    border-radius: var(--radius-pill, 9999px);
+    background: var(--surface-raised, #1a2230);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f43f5e;
+  }
+
+  .wishlist-empty-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-strong, #ffffff);
+    margin-bottom: 0.5rem;
+  }
+
+  .wishlist-empty-card p {
+    color: var(--text-secondary, #94a3b8);
+    font-size: 0.95rem;
+    max-width: 440px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    .wishlist-page {
+      padding: 1.5rem 1rem 3rem;
+    }
+    .wishlist-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="wishlist-page">
+    <div class="wishlist-header">
+        <div class="wishlist-title-wrap">
+            <h1>Saved Wishlist</h1>
+            <span class="wishlist-count-pill" id="wishlist-total-count">0 items</span>
+        </div>
+        <button type="button" class="clear-wishlist-btn" id="btn-clear-wishlist" style="display: none;">Clear Wishlist</button>
+    </div>
+
+    <div class="wishlist-grid" id="wishlist-items-container">
+        <!-- Rendered dynamically -->
+        <div class="wishlist-empty-card">
+            <p>Loading your saved items...</p>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const container = document.getElementById('wishlist-items-container');
+  const countPill = document.getElementById('wishlist-total-count');
+  const clearBtn = document.getElementById('btn-clear-wishlist');
+
+  function renderWishlist() {
+    if (!window.ShopiWishlist) return;
+
+    const items = ShopiWishlist.get();
+    const count = items.length;
+
+    if (countPill) {
+      countPill.textContent = `${count} item${count === 1 ? '' : 's'}`;
+    }
+
+    if (clearBtn) {
+      clearBtn.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+
+    if (!container) return;
+
+    if (count === 0) {
+      container.innerHTML = `
+        <div class="wishlist-empty-card">
+          <div class="wishlist-empty-icon">
+            <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </div>
+          <h3>Your wishlist is empty</h3>
+          <p>Save items you want to keep track of or purchase later. Click the heart icon on any product to save it here.</p>
+          <a href="/home/" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 1.75rem; background: var(--accent, #e5a93c); color: var(--bg-deep, #090b0e); font-weight: 700; border-radius: 8px; text-decoration: none;">
+            <span>Discover Products</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    let html = '';
+    items.forEach(item => {
+      html += `
+        <article class="wishlist-card" data-id="${item.id}" data-name="${item.name}">
+          <div class="wishlist-img-box">
+            <a href="${item.url || '/home/'}">
+              <img src="${item.image || '/static/shopping-bag.svg'}" alt="${item.name}" class="wishlist-img" onerror="this.src='/static/shopping-bag.svg'">
+            </a>
+            <button type="button" class="wishlist-remove-icon-btn remove-wishlist-item" data-id="${item.id}" title="Remove from wishlist" aria-label="Remove ${item.name} from wishlist">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="wishlist-card-content">
+            <span class="wishlist-category">${item.category || 'Curated Gear'}</span>
+            <a href="${item.url || '/home/'}" class="wishlist-item-title">
+              <h3>${item.name}</h3>
+            </a>
+            <div class="wishlist-price-tag">$${parseFloat(item.price).toFixed(2)}</div>
+
+            <div class="wishlist-btn-row">
+              <button type="button" class="wishlist-add-cart-btn add-to-cart-action" data-id="${item.id}">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+                <span>Add to Bag</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  // Delegated clicks
+  if (container) {
+    container.addEventListener('click', function (e) {
+      // Add to Cart
+      const addBtn = e.target.closest('.add-to-cart-action');
+      if (addBtn) {
+        const id = addBtn.dataset.id;
+        const item = ShopiWishlist.get().find(i => i.id === id);
+        if (item && window.ShopiCart) {
+          ShopiCart.add(item, 1);
+          if (window.ShopiStore) {
+            ShopiStore.showToast(`<strong>${item.name}</strong> added to bag!`, {
+              actionText: 'View Bag',
+              actionUrl: '/home/cart/'
+            });
+          }
+        }
+        return;
+      }
+
+      // Remove from Wishlist
+      const remBtn = e.target.closest('.remove-wishlist-item');
+      if (remBtn) {
+        const id = remBtn.dataset.id;
+        const item = ShopiWishlist.get().find(i => i.id === id);
+        ShopiWishlist.remove(id);
+        if (window.ShopiStore) {
+          ShopiStore.showToast(`Removed <strong>${item ? item.name : 'Item'}</strong> from wishlist.`);
+        }
+        return;
+      }
+    });
+  }
+
+  // Clear Wishlist
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      if (confirm('Are you sure you want to clear your saved wishlist?')) {
+        ShopiWishlist.save([]);
+        if (window.ShopiStore) {
+          ShopiStore.showToast('Wishlist cleared.');
+        }
+      }
+    });
+  }
+
+  renderWishlist();
+  window.addEventListener('shopi:wishlist-updated', renderWishlist);
+});
+</script>
+{% endblock %}
