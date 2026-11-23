@@ -651,6 +651,256 @@
       padding-top: 0.5rem;
       margin-top: 0.25rem;
     }
+  /* Quantity Box in Account Cart */
+  .acc-qty-box {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(18, 23, 33, 0.95);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 2px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+  }
+  .acc-qty-box:hover {
+    border-color: rgba(229, 169, 60, 0.45);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 0 10px rgba(229, 169, 60, 0.14);
+  }
+  .acc-qty-box .acc-qty-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .acc-qty-box .acc-qty-btn:hover {
+    background: rgba(229, 169, 60, 0.18);
+    border-color: rgba(229, 169, 60, 0.35);
+    color: var(--amber-400);
+    transform: scale(1.08);
+  }
+  .acc-qty-box .acc-qty-btn:active {
+    transform: scale(0.92);
+    background: rgba(229, 169, 60, 0.28);
+  }
+  .acc-qty-box .acc-qty-val {
+    min-width: 30px;
+    text-align: center;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #ffffff;
+  }
+
+  /* Payment Method Cards */
+  .payment-card-item {
+    position: relative;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #1f2735 0%, #11151c 65%, #090c10 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    padding: 1.35rem;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 185px;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  .payment-card-item::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(229, 169, 60, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .payment-card-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(229, 169, 60, 0.4);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 15px rgba(229, 169, 60, 0.12);
+  }
+  .payment-card-item.is-primary {
+    border-color: rgba(229, 169, 60, 0.55);
+    background: linear-gradient(135deg, #242c3d 0%, #151a24 65%, #0d1017 100%);
+  }
+  .pm-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pm-brand-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--amber-400);
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(229, 169, 60, 0.14);
+    border: 1px solid rgba(229, 169, 60, 0.25);
+  }
+  .pm-primary-pill {
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pm-chip {
+    width: 32px;
+    height: 24px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #e5a93c 0%, #b88628 100%);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    margin: 8px 0;
+    position: relative;
+  }
+  .pm-chip::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 2px;
+  }
+  .pm-number {
+    font-family: monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 6px 0;
+  }
+  .pm-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 0.75rem;
+    color: var(--slate-300);
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pm-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pm-action-btn {
+    background: transparent;
+    border: 1px solid var(--border-hairline);
+    color: var(--slate-300);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pm-action-btn:hover {
+    background: var(--bg-elevated);
+    color: #ffffff;
+    border-color: var(--border-hover);
+  }
+  .pm-action-btn.danger {
+    color: var(--rose-600);
+    border-color: rgba(244, 63, 94, 0.25);
+  }
+  .pm-action-btn.danger:hover {
+    background: rgba(244, 63, 94, 0.12);
+    border-color: var(--rose-500);
+  }
+  .pm-action-btn.make-primary:hover {
+    color: var(--amber-400);
+    border-color: rgba(229, 169, 60, 0.4);
+  }
+
+  /* Add Card Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+  .modal-overlay.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .modal-container {
+    background: #161b22;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.25rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(229, 169, 60, 0.1);
+    overflow: hidden;
+    animation: modalScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes modalScaleUp {
+    from { transform: scale(0.92); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-header-bar {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-hairline);
+    background: #11151c;
+  }
+  .modal-close-icon {
+    background: transparent;
+    border: none;
+    color: var(--slate-400);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .modal-close-icon:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .modal-body-content {
+    padding: 1.5rem;
+  }
+  .interactive-card-preview {
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, #242c3d 0%, #151a24 65%, #0d1017 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    padding: 1.15rem 1.35rem;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
   }
 </style>
 
@@ -683,7 +933,7 @@
     </button>
     <button type="button" onclick="switchTab('orders')" id="m-nav-orders" class="m-pill">Orders</button>
     <button type="button" onclick="switchTab('addresses')" id="m-nav-addresses" class="m-pill">Addresses</button>
-    <button type="button" onclick="switchTab('payments')" id="m-nav-payments" class="m-pill">Payments</button>
+    <button type="button" onclick="switchTab('payments')" id="m-nav-payments" class="m-pill">Payments (<span class="account-payments-count">1</span>)</button>
     <button type="button" onclick="switchTab('security')" id="m-nav-security" class="m-pill">Security</button>
   </div>
 
@@ -813,6 +1063,7 @@
             </svg>
             <span>Payment Methods</span>
           </div>
+          <span class="account-payments-count" style="font-size: 0.75rem; color: var(--slate-400);">1</span>
         </button>
 
         <button onclick="switchTab('security')" id="nav-security" class="nav-item">
@@ -1078,26 +1329,20 @@
       <div id="tab-payments" class="hidden" style="display: flex; flex-direction: column; gap: 1.5rem;">
         <div class="card">
           <div class="flex items-center justify-between"
-            style="padding-bottom: 1.5rem; border-bottom: 1px solid var(--slate-100); margin-bottom: 1.5rem;">
+            style="padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-hairline); margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
             <div>
-              <h3 style="font-size: 1.125rem; font-weight: 700; color: var(--slate-900);">Payment Methods</h3>
-              <p class="text-sm text-slate-500">Securely stored payment options.</p>
+              <h3 style="font-size: 1.125rem; font-weight: 700; color: #ffffff;">Payment Methods</h3>
+              <p class="text-sm text-slate-500">Securely stored debit and credit payment options.</p>
             </div>
-            <button onclick="showToast('New card prompt opened.')" class="btn-primary" style="font-size: 0.75rem;">+
-              Add Card</button>
+            <button type="button" onclick="openAddCardModal()" class="btn-primary" style="font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.1rem;">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+              <span>Add Card</span>
+            </button>
           </div>
-          <div
-            style="max-width: 22rem; height: 10rem; border-radius: 1rem; background: linear-gradient(to top right, var(--slate-900), var(--slate-800)); color: white; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
-            <div class="flex justify-between items-center">
-              <span style="font-size: 0.75rem; font-weight: 700; color: var(--slate-400);">VISA</span>
-              <span
-                style="font-size: 0.625rem; background: rgba(255,255,255,0.2); padding: 0.125rem 0.5rem; border-radius: 0.25rem;">Primary</span>
-            </div>
-            <div style="font-family: monospace; font-size: 0.875rem; letter-spacing: 0.2em;">•••• •••• •••• xxxx</div>
-            <div class="flex justify-between items-center text-xs" style="color: var(--slate-300);">
-              <span>{{ user.username|default:"Customer" }}</span>
-              <span>08/28</span>
-            </div>
+
+          <!-- Dynamic Payment Cards Grid -->
+          <div id="payment-cards-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;">
+            <!-- Populated dynamically by JavaScript -->
           </div>
         </div>
       </div>
@@ -1147,6 +1392,86 @@
 
     </section>
   </div>
+
+  <!-- Modal: Add Payment Card -->
+  <div id="modal-add-card" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-add-card-title">
+    <div class="modal-container">
+      <div class="modal-header-bar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(229, 169, 60, 0.15); border: 1px solid rgba(229, 169, 60, 0.3); display: flex; align-items: center; justify-content: center; color: var(--amber-400);">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 id="modal-add-card-title" style="font-size: 1.1rem; font-weight: 700; color: #ffffff; margin: 0;">Add Payment Card</h3>
+            <p style="font-size: 0.75rem; color: var(--slate-400); margin: 2px 0 0;">Enter debit or credit card details</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-icon" onclick="closeAddCardModal()" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="modal-body-content">
+        <!-- Interactive Live Card Preview -->
+        <div class="interactive-card-preview">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="pm-brand-badge" id="preview-brand">VISA</span>
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color: var(--slate-400); transform: rotate(90deg);">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"/>
+            </svg>
+          </div>
+          <div class="pm-chip"></div>
+          <div class="pm-number" id="preview-number" style="font-size: 1rem;">•••• •••• •••• ••••</div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; font-size: 0.75rem;">
+            <div>
+              <div style="font-size: 0.62rem; text-transform: uppercase; color: var(--slate-400); letter-spacing: 0.06em;">Cardholder</div>
+              <div id="preview-name" style="font-weight: 700; color: #ffffff; letter-spacing: 0.04em;">{{ user.username|default:"CUSTOMER"|upper }}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 0.62rem; text-transform: uppercase; color: var(--slate-400); letter-spacing: 0.06em;">Expires</div>
+              <div id="preview-exp" style="font-family: monospace; font-weight: 700; color: #ffffff;">MM/YY</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Card Form -->
+        <form id="form-add-card" onsubmit="handleSaveCard(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div>
+            <label class="form-label" for="card-holder-name">Cardholder Name</label>
+            <input type="text" id="card-holder-name" class="form-input" placeholder="e.g. {{ user.username|default:'Customer' }}" required autocomplete="cc-name" value="{{ user.username|default:'' }}">
+          </div>
+          <div>
+            <label class="form-label" for="card-number">Card Number</label>
+            <div style="position: relative;">
+              <input type="text" id="card-number" class="form-input" placeholder="4242 •••• •••• ••••" maxlength="19" required autocomplete="cc-number" style="letter-spacing: 0.08em; font-family: monospace; padding-right: 70px;">
+              <span id="card-brand-tag" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 0.72rem; font-weight: 800; color: var(--amber-400); background: rgba(229, 169, 60, 0.12); padding: 2px 6px; border-radius: 4px; pointer-events: none;">VISA</span>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <label class="form-label" for="card-expiry">Expiration Date</label>
+              <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" maxlength="5" required autocomplete="cc-exp" style="font-family: monospace; text-align: center;">
+            </div>
+            <div>
+              <label class="form-label" for="card-cvv">Security Code (CVV)</label>
+              <input type="password" id="card-cvv" class="form-input" placeholder="•••" maxlength="4" required autocomplete="cc-csc" style="font-family: monospace; text-align: center;">
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.15rem;">
+            <input type="checkbox" id="card-set-primary" style="accent-color: var(--amber-500); width: 16px; height: 16px; cursor: pointer;">
+            <label for="card-set-primary" style="font-size: 0.8rem; color: var(--slate-300); cursor: pointer;">Set as default primary payment method</label>
+          </div>
+
+          <div id="card-form-error" style="display: none; font-size: 0.8rem; color: var(--rose-500); background: var(--rose-50); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(244, 63, 94, 0.25);"></div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+            <button type="button" class="btn-secondary" onclick="closeAddCardModal()">Cancel</button>
+            <button type="submit" class="btn-primary" style="background: var(--amber-500); border-color: var(--amber-500); color: #0d1015; font-weight: 700;">Save Card</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </main>
 
 <script>
@@ -1181,6 +1506,7 @@
 
     if (tabId === 'cart' || tabId === 'profile') renderAccountCart();
     if (tabId === 'wishlist') renderAccountWishlist();
+    if (tabId === 'payments') renderPaymentCards();
 
     closeDrawer();
   }
@@ -1274,10 +1600,10 @@
               <h4>${item.name}</h4>
               <p>Unit Price: $${parseFloat(item.price).toFixed(2)} &bull; Variant: ${item.color || 'Standard'}</p>
               <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
-                <div style="display: inline-flex; align-items: center; border: 1px solid var(--border-hairline); border-radius: 6px; overflow: hidden; background: var(--bg-card);">
-                  <button type="button" class="acc-dec-btn" data-id="${item.id}" style="background: transparent; border: none; color: #ffffff; width: 28px; height: 28px; cursor: pointer; font-size: 1rem;">−</button>
-                  <span style="min-width: 28px; text-align: center; font-weight: 700; font-family: monospace; font-size: 0.85rem; color: #ffffff;">${item.qty}</span>
-                  <button type="button" class="acc-inc-btn" data-id="${item.id}" style="background: transparent; border: none; color: #ffffff; width: 28px; height: 28px; cursor: pointer; font-size: 1rem;">+</button>
+                <div class="acc-qty-box" aria-label="Quantity selector">
+                  <button type="button" class="acc-qty-btn acc-dec-btn" data-id="${item.id}" aria-label="Decrease quantity">−</button>
+                  <span class="acc-qty-val">${item.qty}</span>
+                  <button type="button" class="acc-qty-btn acc-inc-btn" data-id="${item.id}" aria-label="Increase quantity">+</button>
                 </div>
                 <button type="button" class="acc-rem-btn" data-id="${item.id}" style="background: transparent; border: none; color: var(--rose-600); font-size: 0.8rem; cursor: pointer; font-weight: 600;">
                   Remove
@@ -1456,6 +1782,312 @@
     showToast('Profile saved successfully.');
   }
 
+  // --- Payment Methods Manager ---
+  const PM_KEY = 'shopi_payment_cards_v1';
+
+  function getPaymentCards() {
+    try {
+      const stored = localStorage.getItem(PM_KEY);
+      if (stored) return JSON.parse(stored);
+    } catch(e) {}
+    const defaultCards = [
+      {
+        id: 'pm-def-1',
+        name: '{{ user.username|default:"Customer" }}',
+        number: '•••• •••• •••• 4242',
+        last4: '4242',
+        exp: '08/28',
+        brand: 'VISA',
+        isPrimary: true
+      }
+    ];
+    savePaymentCards(defaultCards);
+    return defaultCards;
+  }
+
+  function savePaymentCards(cards) {
+    try {
+      localStorage.setItem(PM_KEY, JSON.stringify(cards));
+    } catch(e) {}
+  }
+
+  function renderPaymentCards() {
+    const grid = document.getElementById('payment-cards-grid');
+    if (!grid) return;
+
+    const cards = getPaymentCards();
+
+    // Update count in navigation badges
+    document.querySelectorAll('.account-payments-count').forEach(badge => {
+      badge.textContent = cards.length;
+    });
+
+    if (cards.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center; background: var(--bg-elevated); border: 1px dashed var(--border-hairline); border-radius: 0.75rem;">
+          <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" style="color: var(--slate-400); margin: 0 auto 1rem;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+          </svg>
+          <h4 style="font-size: 1.15rem; color: #ffffff; margin-bottom: 0.5rem;">No payment methods saved</h4>
+          <p style="color: var(--slate-400); font-size: 0.875rem; margin-bottom: 1.25rem;">Add a debit or credit card for faster, secure 1-click checkout.</p>
+          <button type="button" onclick="openAddCardModal()" class="btn-primary" style="padding: 0.65rem 1.5rem; font-weight: 700;">+ Add Card</button>
+        </div>
+      `;
+      return;
+    }
+
+    let html = '';
+    cards.forEach(card => {
+      const isPrimary = !!card.isPrimary;
+      html += `
+        <div class="payment-card-item ${isPrimary ? 'is-primary' : ''}" data-id="${card.id}">
+          <div class="pm-top">
+            <span class="pm-brand-badge">${card.brand || 'CARD'}</span>
+            ${isPrimary ? '<span class="pm-primary-pill">Primary</span>' : ''}
+          </div>
+          <div class="pm-chip"></div>
+          <div class="pm-number">${card.number}</div>
+          <div class="pm-bottom">
+            <div>
+              <span style="font-size: 0.62rem; color: var(--slate-400); display: block; text-transform: uppercase;">Cardholder</span>
+              <span style="font-weight: 700; color: #ffffff;">${card.name}</span>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.62rem; color: var(--slate-400); display: block; text-transform: uppercase;">Expires</span>
+              <span style="font-family: monospace; font-weight: 700; color: #ffffff;">${card.exp}</span>
+            </div>
+          </div>
+          <div class="pm-actions">
+            ${!isPrimary ? `<button type="button" class="pm-action-btn make-primary" onclick="setPrimaryCard('${card.id}')">Make Primary</button>` : '<span style="font-size: 0.72rem; color: #34d399; font-weight: 600;">Default method</span>'}
+            <button type="button" class="pm-action-btn danger" style="margin-left: auto;" onclick="deletePaymentCard('${card.id}')" title="Delete card">Remove</button>
+          </div>
+        </div>
+      `;
+    });
+
+    grid.innerHTML = html;
+  }
+
+  function openAddCardModal() {
+    const modal = document.getElementById('modal-add-card');
+    if (modal) {
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const inputName = document.getElementById('card-holder-name');
+      if (inputName) {
+        inputName.focus();
+        updateCardPreview();
+      }
+    }
+  }
+
+  function closeAddCardModal() {
+    const modal = document.getElementById('modal-add-card');
+    if (modal) {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      const form = document.getElementById('form-add-card');
+      if (form) form.reset();
+      const err = document.getElementById('card-form-error');
+      if (err) err.style.display = 'none';
+      resetCardPreview();
+    }
+  }
+
+  function detectBrand(num) {
+    const clean = num.replace(/\D/g, '');
+    if (/^4/.test(clean)) return 'VISA';
+    if (/^(5[1-5]|2[2-7])/.test(clean)) return 'MASTERCARD';
+    if (/^3[47]/.test(clean)) return 'AMEX';
+    if (/^6(011|5)/.test(clean)) return 'DISCOVER';
+    return 'CARD';
+  }
+
+  function updateCardPreview() {
+    const nameVal = document.getElementById('card-holder-name')?.value.trim() || '{{ user.username|default:"CUSTOMER"|upper }}';
+    const numVal = document.getElementById('card-number')?.value || '';
+    const expVal = document.getElementById('card-expiry')?.value || 'MM/YY';
+
+    const brand = detectBrand(numVal);
+    const brandBadge = document.getElementById('preview-brand');
+    const brandTag = document.getElementById('card-brand-tag');
+    if (brandBadge) brandBadge.textContent = brand;
+    if (brandTag) brandTag.textContent = brand;
+
+    const previewNum = document.getElementById('preview-number');
+    if (previewNum) {
+      const clean = numVal.replace(/\D/g, '');
+      if (clean.length === 0) {
+        previewNum.textContent = '•••• •••• •••• ••••';
+      } else {
+        const padded = clean.padEnd(16, '•');
+        previewNum.textContent = padded.replace(/(\S{4})(?=\S)/g, '$1 ');
+      }
+    }
+
+    const previewName = document.getElementById('preview-name');
+    if (previewName) previewName.textContent = nameVal.toUpperCase();
+
+    const previewExp = document.getElementById('preview-exp');
+    if (previewExp) previewExp.textContent = expVal || 'MM/YY';
+  }
+
+  function resetCardPreview() {
+    const previewNum = document.getElementById('preview-number');
+    if (previewNum) previewNum.textContent = '•••• •••• •••• ••••';
+    const previewName = document.getElementById('preview-name');
+    if (previewName) previewName.textContent = '{{ user.username|default:"CUSTOMER"|upper }}';
+    const previewExp = document.getElementById('preview-exp');
+    if (previewExp) previewExp.textContent = 'MM/YY';
+    const brandBadge = document.getElementById('preview-brand');
+    if (brandBadge) brandBadge.textContent = 'VISA';
+    const brandTag = document.getElementById('card-brand-tag');
+    if (brandTag) brandTag.textContent = 'VISA';
+  }
+
+  function handleSaveCard(e) {
+    e.preventDefault();
+    const errEl = document.getElementById('card-form-error');
+    if (errEl) errEl.style.display = 'none';
+
+    const nameInput = document.getElementById('card-holder-name');
+    const numInput = document.getElementById('card-number');
+    const expInput = document.getElementById('card-expiry');
+    const cvvInput = document.getElementById('card-cvv');
+    const primaryInput = document.getElementById('card-set-primary');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const num = numInput ? numInput.value.replace(/\s+/g, '') : '';
+    const exp = expInput ? expInput.value.trim() : '';
+    const cvv = cvvInput ? cvvInput.value.trim() : '';
+    const isPrimary = primaryInput ? primaryInput.checked : false;
+
+    if (!name) {
+      showCardError('Please enter the cardholder name.');
+      return;
+    }
+    if (num.length < 15 || num.length > 16 || !/^\d+$/.test(num)) {
+      showCardError('Please enter a valid 15 or 16-digit card number.');
+      return;
+    }
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) {
+      showCardError('Please enter a valid expiry date in MM/YY format.');
+      return;
+    }
+    if (cvv.length < 3 || cvv.length > 4 || !/^\d+$/.test(cvv)) {
+      showCardError('Please enter a valid 3 or 4-digit CVV security code.');
+      return;
+    }
+
+    const last4 = num.slice(-4);
+    const brand = detectBrand(num);
+    const maskedNumber = `•••• •••• •••• ${last4}`;
+
+    let cards = getPaymentCards();
+    if (isPrimary || cards.length === 0) {
+      cards.forEach(c => c.isPrimary = false);
+    }
+
+    const newCard = {
+      id: 'pm-' + Date.now(),
+      name: name,
+      number: maskedNumber,
+      last4: last4,
+      exp: exp,
+      brand: brand,
+      isPrimary: isPrimary || cards.length === 0
+    };
+
+    cards.push(newCard);
+    savePaymentCards(cards);
+    renderPaymentCards();
+    closeAddCardModal();
+    showToast(`Card ending in ${last4} added successfully!`);
+  }
+
+  function showCardError(msg) {
+    const errEl = document.getElementById('card-form-error');
+    if (errEl) {
+      errEl.textContent = msg;
+      errEl.style.display = 'block';
+    }
+  }
+
+  function setPrimaryCard(id) {
+    let cards = getPaymentCards();
+    cards.forEach(c => c.isPrimary = (c.id === id));
+    savePaymentCards(cards);
+    renderPaymentCards();
+    showToast('Primary payment method updated.');
+  }
+
+  function deletePaymentCard(id) {
+    let cards = getPaymentCards();
+    const target = cards.find(c => c.id === id);
+    if (!target) return;
+
+    if (confirm(`Remove card ending in ${target.last4 || 'xxxx'}?`)) {
+      cards = cards.filter(c => c.id !== id);
+      if (target.isPrimary && cards.length > 0) {
+        cards[0].isPrimary = true;
+      }
+      savePaymentCards(cards);
+      renderPaymentCards();
+      showToast('Payment card removed.');
+    }
+  }
+
+  // Live input listeners for card form
+  document.addEventListener('DOMContentLoaded', () => {
+    const numInput = document.getElementById('card-number');
+    if (numInput) {
+      numInput.addEventListener('input', function() {
+        const val = this.value.replace(/\D/g, '').slice(0, 16);
+        this.value = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+        updateCardPreview();
+      });
+    }
+
+    const expInput = document.getElementById('card-expiry');
+    if (expInput) {
+      expInput.addEventListener('input', function() {
+        let val = this.value.replace(/\D/g, '').slice(0, 4);
+        if (val.length >= 2) {
+          let month = parseInt(val.slice(0, 2), 10);
+          if (month > 12) month = 12;
+          if (month === 0) month = 1;
+          const monthStr = month < 10 ? '0' + month : '' + month;
+          this.value = monthStr + (val.length > 2 ? '/' + val.slice(2) : '');
+        } else {
+          this.value = val;
+        }
+        updateCardPreview();
+      });
+    }
+
+    const nameInput = document.getElementById('card-holder-name');
+    if (nameInput) {
+      nameInput.addEventListener('input', updateCardPreview);
+    }
+
+    // Close modal on Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeAddCardModal();
+      }
+    });
+
+    // Close modal when clicking on backdrop
+    const addCardModal = document.getElementById('modal-add-card');
+    if (addCardModal) {
+      addCardModal.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeAddCardModal();
+        }
+      });
+    }
+  });
+
   // Mobile Drawer Toggle
   const accountDrawerBtn = document.getElementById('account-drawer-toggle');
   const drawerClose = document.getElementById('drawer-close');
@@ -1480,6 +2112,7 @@
     // Initial Render
     renderAccountCart();
     renderAccountWishlist();
+    renderPaymentCards();
 
     // Check URL Hash (e.g., #cart, #wishlist, #orders)
     const hash = window.location.hash.replace('#', '');

@@ -77,6 +77,26 @@ WSGI_APPLICATION = 'web_app.wsgi.application'
 
 DATABASES = {
     'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+# If MySQL driver is installed and USE_MYSQL is enabled, switch to MySQL
+try:
+    import MySQLdb  # noqa
+    _has_mysql = True
+except ImportError:
+    try:
+        import pymysql
+        pymysql.install_as_MySQLdb()
+        _has_mysql = True
+    except ImportError:
+        _has_mysql = False
+
+import os
+if _has_mysql and os.environ.get('USE_MYSQL', 'False').lower() in ('true', '1'):
+    DATABASES['default'] = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'shopi',
         'USER': 'django_user',
@@ -87,7 +107,6 @@ DATABASES = {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         },
     }
-}
 
 
 # Password validation
