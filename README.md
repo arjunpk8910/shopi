@@ -91,3 +91,75 @@ project_3/
 │   │   └── wsgi.py
 │   └── manage.py
 └── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Python 3.10+
+- MySQL Server
+- Git
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/arjunpk8910/project_3.git
+cd project_3
+```
+
+### 2. Create & Activate Virtual Environment
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install django mysqlclient pillow
+```
+
+### 4. Configure MySQL Database
+1. Log into your MySQL server and create the `shopi` database:
+   ```sql
+   CREATE DATABASE shopi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+2. Update the `DATABASES` block in `shopi/web_app/settings.py`:
+   ```python
+   DATABASES = {
+       'default': {
+           'ENGINE': 'django.db.backends.mysql',
+           'NAME': 'shopi',
+           'USER': 'your_mysql_user',
+           'PASSWORD': 'your_mysql_password',
+           'HOST': '127.0.0.1',
+           'PORT': '3306',
+       }
+   }
+   ```
+
+### 5. Apply Migrations & Run the Server
+```bash
+python3 shopi/manage.py migrate
+python3 shopi/manage.py runserver
+```
+
+### 6. Run Automated Tests
+```bash
+python3 shopi/manage.py test app_1
+```
+
+### 7. Access the Application
+| Route | URL | Description |
+| :--- | :--- | :--- |
+| **Storefront Home** | `http://127.0.0.1:8000/` | Main hero banner and product catalogs |
+| **Account Dashboard** | `http://127.0.0.1:8000/account/` | Profile settings, VIP points, addresses & cards |
+| **Saved Wishlist** | `http://127.0.0.1:8000/wishlist/` | Saved items and quick add-to-bag actions |
+| **Shopping Bag** | `http://127.0.0.1:8000/cart/` | Cart items, quantity controls & order summary |
+| **Django Admin** | `http://127.0.0.1:8000/admin/` | Backend product, user & order management |
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
