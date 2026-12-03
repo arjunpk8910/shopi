@@ -149,6 +149,8 @@ def logout_view(request):
     messages.success(request, 'You have been logged out successfully.')
     response = redirect('log_in_or_sign_up')
     response.delete_cookie(GUEST_COOKIE_NAME)
+    response.delete_cookie('shopi_cart')
+    response.delete_cookie('shopi_wishlist')
     response.set_cookie('shopi_logged_out', '1', max_age=10)
     response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
     return response

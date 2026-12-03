@@ -1,41 +1,26 @@
-import json
-import urllib.parse
-from .models import ShopiUser
+from django.db.models import Sum
+from .models import CartItem, WishlistItem
+from .services import get_current_user
+
 
 def user_context(request):
     """
     Makes `current_user`, `shopi_username`, `cart_count`, and `wishlist_count`
-    available in all templates.
+    available in all templates, strictly scoped to the verified server session.
+    Returns 0 for both counts when no user is signed in.
     """
-    username = request.session.get('shopi_username')
-    user = None
-    if username:
-        user = ShopiUser.objects.filter(username=username).first()
-
-    # Calculate initial cart count from cookie
-    cart_count = 0
-    raw_cart = request.COOKIES.get('shopi_cart')
-    if raw_cart:
-        try:
-            # Handle potential double-encoding or URL encoding
-            decoded = urllib.parse.unquote(raw_cart)
-            cart_data = json.loads(decoded)
-            if isinstance(cart_data, list):
-                cart_count = sum(int(item.get('qty', 1)) for item in cart_data if isinstance(item, dict))
-        except Exception:
-            cart_count = 0
-
-    # Calculate initial wishlist count from cookie
-    wishlist_count = 0
-    raw_wishlist = request.COOKIES.get('shopi_wishlist')
-    if raw_wishlist:
-        try:
-            decoded = urllib.parse.unquote(raw_wishlist)
-            wishlist_data = json.loads(decoded)
-            if isinstance(wishlist_data, list):
-                wishlist_count = len(wishlist_data)
-        except Exception:
-            wishlist_count = 0
+    user = get_current_user(request)
+    if user:
+        cart_count = (
+            CartItem.objects.filter(cart__user=user).aggregate(total=Sum('quantity'))['total']
+            or 0
+        )
+        wishlist_count = WishlistItem.objects.filter(wishlist__user=user).count()
+        username = user.username
+    else:
+        cart_count = 0
+        wishlist_count = 0
+        username = None
 
     return {
         'current_user': user,

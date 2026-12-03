@@ -311,3 +311,81 @@ class NewsletterSubscriberTests(TestCase):
         )
         self.assertEqual(bad_resp.status_code, 400)
         self.assertFalse(bad_resp.json()['ok'])
+
+
+class HeaderContextCountsIsolationTests(TestCase):
+    def setUp(self):
+        self.prod1, _ = Product.objects.get_or_create(
+            slug='wireless-headphones',
+            defaults={
+                'name': 'Wireless Headphones',
+                'price_minor': 8999,
+                'currency': 'USD',
+                'stock': 50,
+                'is_active': True
+            }
+        )
+        self.prod2, _ = Product.objects.get_or_create(
+            slug='leather-backpack',
+            defaults={
+                'name': 'Leather Backpack',
+                'price_minor': 7499,
+                'currency': 'USD',
+                'stock': 30,
+                'is_active': True
+            }
+        )
+        self.user_a = ShopiUser.objects.create(
+            username='hdr_a',
+            email='hdr_a@example.com',
+            password_hash=make_password('pass123')
+        )
+        self.user_b = ShopiUser.objects.create(
+            username='hdr_b',
+            email='hdr_b@example.com',
+            password_hash=make_password('pass123')
+        )
+
+    def test_header_counts_zero_when_unauthenticated_even_with_stale_cookies(self):
+        client = Client()
+        # Simulate stale legacy cookies left in browser
+        client.cookies['shopi_cart'] = json.dumps([{'id': 'wireless-headphones', 'qty': 5}])
+        client.cookies['shopi_wishlist'] = json.dumps([{'id': 'wireless-headphones'}])
+
+        resp = client.get('/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertIsNone(resp.context['current_user'])
+        self.assertEqual(resp.context['cart_count'], 0)
+        self.assertEqual(resp.context['wishlist_count'], 0)
+
+    def test_header_counts_scoped_per_authenticated_user(self):
+        cart_a = Cart.objects.create(user=self.user_a)
+        CartItem.objects.create(cart=cart_a, product=self.prod1, quantity=3)
+        wish_a = Wishlist.objects.create(user=self.user_a)
+        WishlistItem.objects.create(wishlist=wish_a, product=self.prod1)
+        WishlistItem.objects.create(wishlist=wish_a, product=self.prod2)
+
+        cart_b = Cart.objects.create(user=self.user_b)
+        CartItem.objects.create(cart=cart_b, product=self.prod2, quantity=1)
+
+        client = Client()
+        # Login as A
+        client.post('/login/', {'form_type': 'signin', 'username': 'hdr_a', 'password': 'pass123'})
+        resp_a = client.get('/')
+        self.assertEqual(resp_a.context['current_user'], self.user_a)
+        self.assertEqual(resp_a.context['cart_count'], 3)
+        self.assertEqual(resp_a.context['wishlist_count'], 2)
+
+        # Logout -> counts reset to 0
+        client.get('/logout/')
+        resp_anon = client.get('/')
+        self.assertIsNone(resp_anon.context['current_user'])
+        self.assertEqual(resp_anon.context['cart_count'], 0)
+        self.assertEqual(resp_anon.context['wishlist_count'], 0)
+
+        # Login as B -> sees only B's counts
+        client.post('/login/', {'form_type': 'signin', 'username': 'hdr_b', 'password': 'pass123'})
+        resp_b = client.get('/')
+        self.assertEqual(resp_b.context['current_user'], self.user_b)
+        self.assertEqual(resp_b.context['cart_count'], 1)
+        self.assertEqual(resp_b.context['wishlist_count'], 0)
