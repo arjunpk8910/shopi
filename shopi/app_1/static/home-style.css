@@ -464,14 +464,16 @@ input, button, select, textarea {
 }
 
 .user-menu-wrapper:hover .user-dropdown-panel,
-.user-menu-wrapper:focus-within .user-dropdown-panel {
+.user-menu-wrapper:focus-within .user-dropdown-panel,
+.user-menu-wrapper.open .user-dropdown-panel {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
 .user-menu-wrapper:hover .user-chevron,
-.user-menu-wrapper:focus-within .user-chevron {
+.user-menu-wrapper:focus-within .user-chevron,
+.user-menu-wrapper.open .user-chevron {
   transform: rotate(180deg);
 }
 
@@ -512,6 +514,16 @@ input, button, select, textarea {
 .dropdown-link-item:hover {
   background-color: var(--surface-raised);
   color: var(--text-strong);
+}
+
+.dropdown-link-item.dropdown-signin-item {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.dropdown-link-item.dropdown-signin-item:hover {
+  background-color: rgba(37, 99, 235, 0.12);
+  color: #60a5fa;
 }
 
 .dropdown-link-item.danger:hover {
@@ -1219,6 +1231,34 @@ input, button, select, textarea {
 .newsletter-btn:hover {
   background-color: var(--surface-active);
   border-color: rgba(255, 255, 255, 0.25);
+}
+
+.newsletter-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.newsletter-feedback {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: 16px;
+}
+
+.newsletter-feedback:empty {
+  display: none;
+}
+
+.newsletter-feedback.success {
+  color: var(--success, #34d399);
+}
+
+.newsletter-feedback.info {
+  color: var(--accent, #e5a93c);
+}
+
+.newsletter-feedback.error {
+  color: var(--danger, #f87171);
 }
 
 /* Footer Bottom Legal Bar */

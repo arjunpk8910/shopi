@@ -1,10 +1,13 @@
 import json
 from django.shortcuts import render, redirect
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
 from django.contrib.auth.hashers import make_password, check_password
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 from django.contrib import messages
-from .models import ShopiUser
+from .models import ShopiUser, Subscriber
+from .services import merge_guest_cart_into_user, GUEST_COOKIE_NAME
 
 
 def home(request):
@@ -78,15 +81,24 @@ def auth_view(request):
                 return render(request, 'log_in_or_sign_up.html', {'active_tab': 'signup'})
 
             # Insert into MySQL shopi_users
-            ShopiUser.objects.create(
+            new_user = ShopiUser.objects.create(
                 username=username,
                 email=email,
-                password=make_password(password)
+                password_hash=make_password(password)
             )
 
-            request.session['shopi_username'] = username
+            request.session['shopi_user_id'] = str(new_user.id)
+            request.session['shopi_username'] = new_user.username
+
+            guest_token = request.COOKIES.get(GUEST_COOKIE_NAME)
+            if guest_token:
+                merge_guest_cart_into_user(new_user, guest_token)
+
             messages.success(request, f'Welcome to Shopi, {username}! Your account has been created.')
-            return redirect('account')
+            response = redirect('account')
+            if guest_token:
+                response.delete_cookie(GUEST_COOKIE_NAME)
+            return response
 
         # --- SIGN IN: VERIFY EXISTING CUSTOMER AGAINST MYSQL shopi_users ---
         elif form_type == 'signin':
@@ -103,16 +115,25 @@ def auth_view(request):
                 user = ShopiUser.objects.filter(username__iexact=login_input).first()
 
             if user:
-                is_valid = check_password(password, user.password)
-                if not is_valid and user.password == password:
+                is_valid = check_password(password, user.password_hash)
+                if not is_valid and user.password_hash == password:
                     is_valid = True
-                    user.password = make_password(password)
-                    user.save(update_fields=['password'])
+                    user.password_hash = make_password(password)
+                    user.save(update_fields=['password_hash'])
 
                 if is_valid:
+                    request.session['shopi_user_id'] = str(user.id)
                     request.session['shopi_username'] = user.username
+
+                    guest_token = request.COOKIES.get(GUEST_COOKIE_NAME)
+                    if guest_token:
+                        merge_guest_cart_into_user(user, guest_token)
+
                     messages.success(request, f'Welcome back, {user.username}!')
-                    return redirect('account')
+                    response = redirect('account')
+                    if guest_token:
+                        response.delete_cookie(GUEST_COOKIE_NAME)
+                    return response
 
             messages.error(request, 'Invalid username/email or password.')
             return render(request, 'log_in_or_sign_up.html', {'active_tab': 'signin'})
@@ -126,7 +147,11 @@ log_in_or_sign_up = auth_view
 def logout_view(request):
     request.session.flush()
     messages.success(request, 'You have been logged out successfully.')
-    return redirect('log_in_or_sign_up')
+    response = redirect('log_in_or_sign_up')
+    response.delete_cookie(GUEST_COOKIE_NAME)
+    response.set_cookie('shopi_logged_out', '1', max_age=10)
+    response['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    return response
 
 
 def Wireless_Headphones(request):
@@ -147,3 +172,66 @@ def Gaming_Mouse(request):
 
 def gaming_keyboard(request):
     return render(request, 'product/gaming-keyboard.html')
+
+
+@require_POST
+def subscribe_newsletter(request):
+    """
+    Handles DISPATCH newsletter subscriptions, validating and normalizing emails
+    before storing them in the `subscribers` table.
+    """
+    is_ajax = request.headers.get('X-Requested-With') == 'XMLHttpRequest' or (
+        request.content_type and 'application/json' in request.content_type
+    )
+
+    email = ''
+    if request.content_type and 'application/json' in request.content_type:
+        try:
+            payload = json.loads(request.body.decode('utf-8') or '{}')
+            email = payload.get('email', '')
+        except (ValueError, UnicodeDecodeError):
+            email = ''
+    else:
+        email = request.POST.get('email', '')
+
+    email = str(email).strip().lower()
+
+    if not email:
+        msg = 'Please enter an email address.'
+        if is_ajax:
+            return JsonResponse({'ok': False, 'message': msg}, status=400)
+        messages.error(request, msg)
+        return redirect(request.META.get('HTTP_REFERER') or 'home')
+
+    try:
+        validate_email(email)
+    except ValidationError:
+        msg = 'Please enter a valid email address.'
+        if is_ajax:
+            return JsonResponse({'ok': False, 'message': msg}, status=400)
+        messages.error(request, msg)
+        return redirect(request.META.get('HTTP_REFERER') or 'home')
+
+    existing = Subscriber.objects.filter(email__iexact=email).first()
+    if existing:
+        if not existing.is_active:
+            existing.is_active = True
+            existing.save(update_fields=['is_active'])
+            msg = 'Welcome back — your Shopi Dispatch subscription is active.'
+            if is_ajax:
+                return JsonResponse({'ok': True, 'message': msg}, status=200)
+            messages.success(request, msg)
+            return redirect(request.META.get('HTTP_REFERER') or 'home')
+
+        msg = 'This email is already subscribed to Shopi Dispatch.'
+        if is_ajax:
+            return JsonResponse({'ok': False, 'duplicate': True, 'message': msg}, status=409)
+        messages.info(request, msg)
+        return redirect(request.META.get('HTTP_REFERER') or 'home')
+
+    Subscriber.objects.create(email=email)
+    msg = 'Subscribed to Shopi Dispatch.'
+    if is_ajax:
+        return JsonResponse({'ok': True, 'message': msg}, status=201)
+    messages.success(request, msg)
+    return redirect(request.META.get('HTTP_REFERER') or 'home')
