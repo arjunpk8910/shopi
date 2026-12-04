@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import TemplateView
 from . import views
 from . import api_views
 
@@ -39,4 +40,5 @@ urlpatterns = [
     path('api/checkout/', api_views.checkout, name='api_checkout'),
     path('api/auth/status/', api_views.auth_status, name='api_auth_status'),
     path('api/newsletter/subscribe/', views.subscribe_newsletter, name='newsletter_subscribe'),
+    path('404/', TemplateView.as_view(template_name='404.html'), name='test_404'),
 ]

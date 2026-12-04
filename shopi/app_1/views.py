@@ -237,3 +237,7 @@ def subscribe_newsletter(request):
         return JsonResponse({'ok': True, 'message': msg}, status=201)
     messages.success(request, msg)
     return redirect(request.META.get('HTTP_REFERER') or 'home')
+
+
+def custom_404_view(request, exception=None):
+    return render(request, '404.html', status=404)
